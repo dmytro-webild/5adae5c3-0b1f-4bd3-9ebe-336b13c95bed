@@ -7,6 +7,8 @@ import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import DoubleWipeLoader from "@/components/showcase/DoubleWipeLoader";
+import BeamsBackground from "@/components/backgrounds/BeamsBackground";
+import WarpGradientBackground from "@/components/showcase/WarpGradientBackground";
 
 export default function HomePage() {
   return (
@@ -18,49 +20,72 @@ export default function HomePage() {
       <DoubleWipeLoader />
 
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
-        <HeroBoardFrame
-          className="bg-transparent"
-          tag="Elevate Your Career"
-          title="Master Your Future with GrowthMind"
-          description="Unlock your potential through professional-grade coding workspaces, AI-driven career tools, and a global learning community."
-          primaryButton={{
-            text: "Get Started",
-            href: "#pricing"
-          }}
-          imageSrc="https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg"
-          imageAlt="computer screen showing code"
-          introDelay={1.2}
-          kpis={[
-            {
-              label: "Active Learners",
-              value: "25,000+",
-              delta: "+24%",
-              trend: [
-                10,
-                14,
-                18,
-                22,
-                25
-              ]
-            },
-            {
-              label: "Courses Completed",
-              value: "15,000+",
-              delta: "+18%"
-            },
-            {
-              label: "Practice Questions",
-              value: "50,000+",
-              trend: [
-                30,
-                35,
-                40,
-                45,
-                50
-              ]
-            }
+        <WarpGradientBackground
+          palette="glacier"
+          variant="swell"
+          colors={[
+            "oklch(0.75 0.095 250)",
+            "oklch(0.84 0.065 220)",
+            "oklch(0.80 0.08 238)",
+            "oklch(0.95 0.02 238)"
           ]}
-        />
+          speed={0.9}
+          pointerStrength={1.5}
+          className="overflow-hidden"
+        >
+          <BeamsBackground className="absolute inset-0 -z-[5] text-accent" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-[2] bg-[radial-gradient(ellipse_70%_48%_at_50%_20%,color-mix(in_srgb,var(--background)_52%,transparent),transparent)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[22%] bg-linear-to-b from-transparent to-background"
+          />
+          <HeroBoardFrame
+            className="bg-transparent"
+            tag="Elevate Your Career"
+            title="Master Your Future with GrowthMind"
+            description="Unlock your potential through professional-grade coding workspaces, AI-driven career tools, and a global learning community."
+            primaryButton={{
+              text: "Get Started",
+              href: "#pricing"
+            }}
+            imageSrc="https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg"
+            imageAlt="computer screen showing code"
+            introDelay={1.2}
+            kpis={[
+              {
+                label: "Active Learners",
+                value: "25,000+",
+                delta: "+24%",
+                trend: [
+                  10,
+                  14,
+                  18,
+                  22,
+                  25
+                ]
+              },
+              {
+                label: "Courses Completed",
+                value: "15,000+",
+                delta: "+18%"
+              },
+              {
+                label: "Practice Questions",
+                value: "50,000+",
+                trend: [
+                  30,
+                  35,
+                  40,
+                  45,
+                  50
+                ]
+              }
+            ]}
+          />
+        </WarpGradientBackground>
       </div>
 
       <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
