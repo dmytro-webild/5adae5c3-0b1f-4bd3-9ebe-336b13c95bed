@@ -115,7 +115,7 @@ const LanguagePicker = ({ value, onChange }: LanguagePickerProps) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[min(calc(100vw-3rem),34rem)] overflow-hidden rounded-[1rem] border border-deep-foreground/15 bg-deep p-3 shadow-[0_2rem_4rem_-1rem_rgba(0,0,0,0.65)] sm:left-auto sm:right-0"
+            className="absolute left-0 top-[calc(100%+0.5rem)] z-50 w-[min(calc(100vw-1.5rem),36rem)] overflow-hidden rounded-[1rem] border border-deep-foreground/15 bg-deep p-3 shadow-[0_2rem_4rem_-1rem_rgba(0,0,0,0.65)] sm:left-auto sm:right-0"
           >
             {/* Search & Close */}
             <div className="flex items-center gap-2 rounded-[0.75rem] border border-deep-foreground/12 bg-black/30 px-3 py-2">
@@ -163,7 +163,10 @@ const LanguagePicker = ({ value, onChange }: LanguagePickerProps) => {
             </div>
 
             {/* Language grid */}
-            <div className="mt-3 grid max-h-[20rem] grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
+            <div
+              data-lenis-prevent
+              className="mt-3 grid max-h-[20rem] grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2"
+            >
               {filtered.map((lang) => {
                 const isSelected = lang.id === value;
                 const isLive = lang.runtime !== "editor-only";

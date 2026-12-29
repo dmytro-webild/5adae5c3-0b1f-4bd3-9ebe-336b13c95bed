@@ -15,12 +15,13 @@ interface NavbarFloatingPillProps {
   menuText?: string;
   closeText?: string;
   introDelay?: number;
+  fullBleedDark?: boolean;
 }
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
 
-const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0 }: NavbarFloatingPillProps) => {
+const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0, fullBleedDark = false }: NavbarFloatingPillProps) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
@@ -50,15 +51,25 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
   return (
     <motion.nav
       aria-label="Main"
-      initial={reduce ? false : { opacity: 0, y: -80 }}
+      initial={reduce || fullBleedDark ? false : { opacity: 0, y: -80 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ ...spring, delay: introDelay }}
-      className="fixed inset-x-0 top-[0.75rem] z-[60]"
+      transition={fullBleedDark ? { duration: 0 } : { ...spring, delay: introDelay }}
+      className={fullBleedDark ? "relative z-[60] w-full" : "fixed inset-x-0 top-[0.75rem] z-[60]"}
     >
       <div
-        className={`relative mx-auto w-[var(--container)] rounded-[var(--radius-card)] transition-colors duration-700 ${solid ? "bg-[color-mix(in_srgb,var(--card)_92%,transparent)] text-card-foreground backdrop-blur-[12px]" : "bg-transparent text-foreground"}`}
+        className={
+          fullBleedDark
+            ? "relative w-full border-b border-deep-foreground/10 bg-deep text-deep-foreground"
+            : `relative mx-auto w-[var(--container)] rounded-[var(--radius-card)] transition-colors duration-700 ${solid ? "bg-[color-mix(in_srgb,var(--card)_92%,transparent)] text-card-foreground backdrop-blur-[12px]" : "bg-transparent text-foreground"}`
+        }
       >
-        <div className="flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]">
+        <div
+          className={
+            fullBleedDark
+              ? "flex h-[3.5rem] w-full items-center justify-between gap-[var(--gap)] px-4 sm:px-5"
+              : "flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]"
+          }
+        >
           <SmartLink href="/" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
@@ -81,7 +92,10 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
 
           <div className="flex shrink-0 items-center gap-[0.5rem]">
             {cta && (
-              <SmartLink href={cta.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
+              <SmartLink
+                href={cta.href}
+                className={fullBleedDark ? "btn-primary btn-sm hidden lg:inline-flex" : "btn-secondary btn-nav btn-sm hidden lg:inline-flex"}
+              >
                 {cta.text}
               </SmartLink>
             )}
@@ -90,7 +104,11 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
-              className="relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              className={
+                fullBleedDark
+                  ? "relative flex size-[44px] items-center justify-center rounded-[0.75rem] text-deep-foreground lg:size-[2.25rem] lg:bg-deep-foreground/10 lg:text-deep-foreground min-[94.5rem]:hidden"
+                  : "relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              }
             >
               <div aria-hidden="true" className="relative h-[8px] w-[18px]">
                 <motion.div
@@ -123,7 +141,11 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={reduce ? { duration: 0 } : variantSpring}
-              className="overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              className={
+                fullBleedDark
+                  ? "overflow-hidden border-t border-deep-foreground/10 bg-deep text-deep-foreground lg:absolute lg:right-4 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:border lg:border-deep-foreground/15 lg:shadow-2xl min-[94.5rem]:hidden"
+                  : "overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              }
             >
               <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-[1.5rem] overflow-y-auto px-[1rem] pb-[1.25rem] pt-[0.5rem] lg:px-[1.25rem] lg:pt-[1rem]">
                 <div className="flex flex-col">
