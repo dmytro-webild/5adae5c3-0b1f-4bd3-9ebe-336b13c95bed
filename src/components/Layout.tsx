@@ -1,46 +1,49 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="white" data-pattern="glow">
-      <header data-webild-section="Header">
+      <header data-webild-section="Header" className="no-print">
         <NavbarFloatingPill
           brand="GrowthMind"
           navItems={[
             {
               name: "Home",
-              href: "#home"
+              href: "/"
+            },
+            {
+              name: "CodeSpace",
+              href: "/codespace"
+            },
+            {
+              name: "Resume Builder",
+              href: "/resume-builder"
             },
             {
               name: "Features",
-              href: "#product"
-            },
-            {
-              name: "Explore",
-              href: "#gallery-tilt-cards"
+              href: "/#product"
             },
             {
               name: "Pricing",
-              href: "#pricing"
-            },
-            {
-              name: "Reviews",
-              href: "#customers"
+              href: "/#pricing"
             }
           ]}
           cta={{
             text: "Get Started",
-            href: "#pricing"
+            href: "/#pricing"
           }}
-          introDelay={1.2}
+          introDelay={isHome ? 1.2 : 0.1}
         />
       </header>
       <main className="flex-grow" data-button="pill" data-card="white" data-pattern="glow">
         <Outlet />
       </main>
-      <footer data-webild-section="Footer" data-section="footer">
+      <footer data-webild-section="Footer" data-section="footer" className="no-print">
         <FooterTrayWordmark
           brand="GrowthMind"
           wordmark="GrowthMind."
@@ -50,19 +53,19 @@ export default function Layout() {
               links: [
                 {
                   text: "Courses",
-                  href: "#product"
+                  href: "/#product"
                 },
                 {
                   text: "CodeSpace",
-                  href: "#product"
+                  href: "/codespace"
                 },
                 {
                   text: "Community",
-                  href: "#customers"
+                  href: "/#customers"
                 },
                 {
                   text: "Practice Questions",
-                  href: "#product"
+                  href: "/codespace"
                 }
               ]
             },
@@ -71,19 +74,19 @@ export default function Layout() {
               links: [
                 {
                   text: "Company Prep",
-                  href: "#product"
+                  href: "/#product"
                 },
                 {
                   text: "Resume Builder",
-                  href: "#product"
+                  href: "/resume-builder"
                 },
                 {
                   text: "Hiring Radar",
-                  href: "#product"
+                  href: "/#product"
                 },
                 {
                   text: "Study Planner",
-                  href: "#product"
+                  href: "/#product"
                 }
               ]
             },
@@ -92,19 +95,19 @@ export default function Layout() {
               links: [
                 {
                   text: "My Progress",
-                  href: "#customers"
+                  href: "/#customers"
                 },
                 {
                   text: "My Profile",
-                  href: "#customers"
+                  href: "/#customers"
                 },
                 {
                   text: "Settings",
-                  href: "#statement-dark-panel-board-1"
+                  href: "/#statement-dark-panel-board-1"
                 },
                 {
                   text: "Pricing Plans",
-                  href: "#pricing"
+                  href: "/#pricing"
                 }
               ]
             },
@@ -113,11 +116,11 @@ export default function Layout() {
               links: [
                 {
                   text: "Help & FAQ",
-                  href: "#faq-tray-accordion-1"
+                  href: "/#faq-tray-accordion-1"
                 },
                 {
                   text: "Contact Support",
-                  href: "#statement-dark-panel-board-1"
+                  href: "/#statement-dark-panel-board-1"
                 },
                 {
                   text: "Privacy Policy",
