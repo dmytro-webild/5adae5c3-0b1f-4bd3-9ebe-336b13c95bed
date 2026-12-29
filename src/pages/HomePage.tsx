@@ -29,7 +29,7 @@ export default function HomePage() {
             "Instant resume feedback",
             "Structured daily study paths",
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg?_wi=1"
           imageAlt="Computer screen showing structured software development code"
           metrics={[
             {
@@ -115,7 +115,7 @@ export default function HomePage() {
               note: "50,000+ practice questions available",
               href: "/codespace",
               ctaLabel: "Start Practicing",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-looking-computer-monitor-with-charts-analyzing-statistics-information-data-create-project-report-doing-financial-research-pc-screen-with-network-presentation_482257-46960.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-looking-computer-monitor-with-charts-analyzing-statistics-information-data-create-project-report-doing-financial-research-pc-screen-with-network-presentation_482257-46960.jpg?_wi=1",
               imageAlt: "Professional reviewing analytics charts on a desktop monitor",
             },
             {
@@ -179,37 +179,37 @@ export default function HomePage() {
             {
               value: "25,000+",
               unit: "Active Learners",
-              imageSrc: "https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg?_wi=2",
               imageAlt: "Computer screen showing structured software development code",
             },
             {
               value: "15,000+",
               unit: "Courses Completed",
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-smiling-male-engineer-sitting-his-working-place-job-business-contractor-agenda-corporate-builder-property-plan-documents_140725-155606.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-smiling-male-engineer-sitting-his-working-place-job-business-contractor-agenda-corporate-builder-property-plan-documents_140725-155606.jpg?_wi=1",
               imageAlt: "Engineering graduate smiling at a desk",
             },
             {
               value: "50,000+",
               unit: "Practice Questions",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-looking-computer-monitor-with-charts-analyzing-statistics-information-data-create-project-report-doing-financial-research-pc-screen-with-network-presentation_482257-46960.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-looking-computer-monitor-with-charts-analyzing-statistics-information-data-create-project-report-doing-financial-research-pc-screen-with-network-presentation_482257-46960.jpg?_wi=2",
               imageAlt: "Professional reviewing analytics charts on a desktop monitor",
             },
             {
               value: "100%",
               unit: "Interview Success",
-              imageSrc: "https://img.b2bpic.net/free-photo/thoughtful-young-handsome-programmer-analyzing-software-codes-computer-screens-while-working-from-home_662251-1019.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/thoughtful-young-handsome-programmer-analyzing-software-codes-computer-screens-while-working-from-home_662251-1019.jpg?_wi=1",
               imageAlt: "Software developer reviewing code across dual monitors",
             },
             {
               value: "Top 1%",
               unit: "Exam Score",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-using-laptop-computer-smart-phone-beautiful-student-girl-working-laptop-outdoor_1328-650.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-using-laptop-computer-smart-phone-beautiful-student-girl-working-laptop-outdoor_1328-650.jpg?_wi=1",
               imageAlt: "Student studying with a laptop and phone",
             },
             {
               value: "Tech Lead",
               unit: "Role Placement",
-              imageSrc: "https://img.b2bpic.net/free-photo/good-presentation-product-is-key_329181-11499.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/good-presentation-product-is-key_329181-11499.jpg?_wi=1",
               imageAlt: "Product manager presenting work clearly in an office",
             },
           ]}
@@ -227,7 +227,7 @@ export default function HomePage() {
               quote: "The CodeSpace environment is a game changer for interview prep.",
               name: "Alex R.",
               role: "Software Developer",
-              imageSrc: "https://img.b2bpic.net/free-photo/thoughtful-young-handsome-programmer-analyzing-software-codes-computer-screens-while-working-from-home_662251-1019.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/thoughtful-young-handsome-programmer-analyzing-software-codes-computer-screens-while-working-from-home_662251-1019.jpg?_wi=2",
               imageAlt: "Software developer reviewing code across dual monitors",
               stats: [
                 {
@@ -241,7 +241,7 @@ export default function HomePage() {
               quote: "I landed my dream job thanks to the resume builder and mock tests.",
               name: "Sarah C.",
               role: "Product Manager",
-              imageSrc: "https://img.b2bpic.net/free-photo/good-presentation-product-is-key_329181-11499.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/good-presentation-product-is-key_329181-11499.jpg?_wi=2",
               imageAlt: "Product manager presenting work clearly in an office",
               stats: [
                 {
@@ -269,7 +269,7 @@ export default function HomePage() {
               quote: "Comprehensive aptitude materials kept me motivated throughout my exams.",
               name: "Priya S.",
               role: "Student",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-using-laptop-computer-smart-phone-beautiful-student-girl-working-laptop-outdoor_1328-650.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-using-laptop-computer-smart-phone-beautiful-student-girl-working-laptop-outdoor_1328-650.jpg?_wi=2",
               imageAlt: "Student studying with a laptop and phone",
               stats: [
                 {
@@ -283,7 +283,7 @@ export default function HomePage() {
               quote: "Finally, a platform that understands what developers really need.",
               name: "A client",
               role: "Engineering Grad",
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-smiling-male-engineer-sitting-his-working-place-job-business-contractor-agenda-corporate-builder-property-plan-documents_140725-155606.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/front-view-smiling-male-engineer-sitting-his-working-place-job-business-contractor-agenda-corporate-builder-property-plan-documents_140725-155606.jpg?_wi=2",
               imageAlt: "Engineering graduate smiling at a desk",
               stats: [
                 {
