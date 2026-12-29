@@ -1,12 +1,12 @@
 import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
 import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
 import PricingTrayPlans from "@/components/sections/pricing/PricingTrayPlans";
-import FeaturesStackingTilesMakro from "@/components/sections/features/FeaturesStackingTilesMakro";
+import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import DoubleWipeLoader from "@/components/showcase/DoubleWipeLoader";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 import BeamsBackground from "@/components/backgrounds/BeamsBackground";
 import WarpGradientBackground from "@/components/showcase/WarpGradientBackground";
 
@@ -19,7 +19,7 @@ export default function HomePage() {
 
       />
 
-      <DoubleWipeLoader />
+      <NameWipeLoader name="GrowthMind" />
 
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <WarpGradientBackground
@@ -57,7 +57,7 @@ export default function HomePage() {
             }}
             imageSrc="https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg"
             imageAlt="computer screen showing code"
-            introDelay={1.2}
+            introDelay={1.9}
             kpis={[
               {
                 label: "Active Learners",
@@ -128,8 +128,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="product" data-webild-section="FeaturesStackingTilesMakro" data-webild-section-id="FeaturesStackingTilesMakro-1" data-section="product" data-tone="card">
-        <FeaturesStackingTilesMakro
+      <div id="product" data-webild-section="ExpandingQuoteCards" data-webild-section-id="ExpandingQuoteCards-1" data-section="product" data-tone="card">
+        <ExpandingQuoteCards
           items={[
             {
               tag: "CodeSpace",
