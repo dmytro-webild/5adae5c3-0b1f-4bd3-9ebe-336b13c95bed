@@ -52,7 +52,7 @@ export default function Layout() {
             text: "Get Started",
             href: "/#pricing"
           }}
-          introDelay={isHome ? 1.2 : 0.1}
+          introDelay={isHome ? 1.9 : 0.1}
         />
       </header>
       <main
