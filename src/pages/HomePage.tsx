@@ -6,7 +6,7 @@ import TestimonialSpotlightCarousel from "@/components/sections/testimonial/Test
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import LoaderChipFill from "@/components/loaders/LoaderChipFill";
+import DoubleWipeLoader from "@/components/showcase/DoubleWipeLoader";
 
 export default function HomePage() {
   return (
@@ -15,9 +15,7 @@ export default function HomePage() {
 
       />
 
-      <LoaderChipFill
-        label="GrowthMind"
-      />
+      <DoubleWipeLoader />
 
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
@@ -98,79 +96,6 @@ export default function HomePage() {
               imageAlt: "Two female students or lesbians having fun during coffee break at cafe"
             }
           ]}
-        />
-      </div>
-
-      <div id="pricing" data-webild-section="PricingTrayPlans" data-webild-section-id="PricingTrayPlans-1" data-section="pricing">
-        <PricingTrayPlans
-          tag="Pricing Plans"
-          title="Flexible plans for"
-          highlight="every goal"
-          description="Choose the right tier to accelerate your software engineering and tech career."
-          items={[
-            {
-              name: "Starter",
-              description: "Essential practice questions and tutorials to build core technical skills.",
-              price: "Free",
-              period: "forever access",
-              features: [
-                "500+ practice questions",
-                "Basic CodeSpace environment",
-                "Community forum access",
-                "Standard study planner"
-              ],
-              cta: {
-                text: "Get Started Free",
-                href: "#"
-              }
-            },
-            {
-              name: "Pro Career",
-              description: "Full access to advanced courses, projects, and company prep.",
-              price: "$29",
-              period: "per month",
-              highlighted: true,
-              includesPrevious: true,
-              features: [
-                "Everything in Starter",
-                "50,000+ practice questions",
-                "Full interactive CodeSpace",
-                "Resume Builder and Checker",
-                "Company interview prep"
-              ],
-              cta: {
-                text: "Start Pro Trial",
-                href: "#"
-              }
-            },
-            {
-              name: "Mentorship",
-              description: "Personalized tutoring, English coaching, and direct hiring radar access.",
-              price: "$79",
-              period: "per month",
-              includesPrevious: true,
-              features: [
-                "Everything in Pro Career",
-                "1-on-1 expert tutoring",
-                "English language coaching",
-                "Hiring Radar priority access",
-                "Dedicated career advisor"
-              ],
-              cta: {
-                text: "Join Mentorship",
-                href: "#"
-              }
-            }
-          ]}
-          enterprise={{
-            label: "Enterprise",
-            title: "Empower your team or university",
-            description: "Custom learning paths, organizational analytics, and dedicated support for university cohorts and engineering teams.",
-            cta: {
-              text: "Contact Enterprise Sales",
-              href: "#statement-dark-panel-board-1"
-            }
-          }}
         />
       </div>
 
@@ -350,6 +275,79 @@ export default function HomePage() {
           }}
           imageSrc="https://img.b2bpic.net/free-photo/code-editor-pc-display-used-build-applications-cozy-bright-living-room_482257-125360.jpg"
           imageAlt="Code editor on PC display used to build applications in cozy bright living room"
+        />
+      </div>
+
+      <div id="pricing" data-webild-section="PricingTrayPlans" data-webild-section-id="PricingTrayPlans-1" data-section="pricing">
+        <PricingTrayPlans
+          tag="Pricing Plans"
+          title="Flexible plans for"
+          highlight="every goal"
+          description="Choose the right tier to accelerate your software engineering and tech career."
+          items={[
+            {
+              name: "Starter",
+              description: "Essential practice questions and tutorials to build core technical skills.",
+              price: "Free",
+              period: "forever access",
+              features: [
+                "500+ practice questions",
+                "Basic CodeSpace environment",
+                "Community forum access",
+                "Standard study planner"
+              ],
+              cta: {
+                text: "Get Started Free",
+                href: "#"
+              }
+            },
+            {
+              name: "Pro Career",
+              description: "Full access to advanced courses, projects, and company prep.",
+              price: "$29",
+              period: "per month",
+              highlighted: true,
+              includesPrevious: true,
+              features: [
+                "Everything in Starter",
+                "50,000+ practice questions",
+                "Full interactive CodeSpace",
+                "Resume Builder and Checker",
+                "Company interview prep"
+              ],
+              cta: {
+                text: "Start Pro Trial",
+                href: "#"
+              }
+            },
+            {
+              name: "Mentorship",
+              description: "Personalized tutoring, English coaching, and direct hiring radar access.",
+              price: "$79",
+              period: "per month",
+              includesPrevious: true,
+              features: [
+                "Everything in Pro Career",
+                "1-on-1 expert tutoring",
+                "English language coaching",
+                "Hiring Radar priority access",
+                "Dedicated career advisor"
+              ],
+              cta: {
+                text: "Join Mentorship",
+                href: "#"
+              }
+            }
+          ]}
+          enterprise={{
+            label: "Enterprise",
+            title: "Empower your team or university",
+            description: "Custom learning paths, organizational analytics, and dedicated support for university cohorts and engineering teams.",
+            cta: {
+              text: "Contact Enterprise Sales",
+              href: "#statement-dark-panel-board-1"
+            }
+          }}
         />
       </div>
     </>
