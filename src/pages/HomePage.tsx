@@ -98,7 +98,7 @@ export default function HomePage() {
               tag: "Workspace",
               date: "2026 Edition",
               description: "Practice coding algorithms with structured environments and smart syntax tools.",
-              href: "#product",
+              href: "/codespace",
               imageSrc: "https://img.b2bpic.net/free-photo/view-computer-monitor-display_23-2150757399.jpg",
               imageAlt: "View of computer monitor display"
             },
@@ -107,7 +107,7 @@ export default function HomePage() {
               tag: "Career Prep",
               date: "2026 Edition",
               description: "Optimize your resume and practice technical interview questions with instant automated feedback.",
-              href: "#product",
+              href: "/resume-builder",
               imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg",
               imageAlt: "empty high end office workspace"
             },

@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
@@ -174,6 +174,29 @@ function useExternalLinksNewTab() {
   }, [])
 }
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1)
+      const tryScroll = (attemptsLeft: number) => {
+        const el = document.getElementById(targetId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' })
+          return
+        }
+        if (attemptsLeft > 0) {
+          window.setTimeout(() => tryScroll(attemptsLeft - 1), 80)
+        }
+      }
+      tryScroll(10)
+      return
+    }
+    window.scrollTo(0, 0)
+  }, [pathname, hash])
+  return null
+}
+
 function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
@@ -181,6 +204,7 @@ function App() {
   return (
     <ReactLenis root options={{ naiveDimensions: true }}>
       <RenderErrorBoundary>
+        <ScrollManager />
         <Suspense
           fallback={
             <div className="flex items-center justify-center h-svh bg-background">

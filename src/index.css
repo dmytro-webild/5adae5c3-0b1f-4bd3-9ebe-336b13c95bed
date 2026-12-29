@@ -463,3 +463,45 @@
     transition: none;
   }
 }
+
+@media print {
+  .no-print,
+  .kit-pattern {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+  }
+
+  #resume-hero > div {
+    background: #ffffff !important;
+    background-image: none !important;
+    overflow: visible !important;
+  }
+
+  #resume-hero canvas {
+    display: none !important;
+  }
+
+  #resume-hero section {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #resume-studio {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  #resume-print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}

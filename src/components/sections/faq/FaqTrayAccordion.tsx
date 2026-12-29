@@ -5,6 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import Media from "@/components/kit/Media";
+import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -144,9 +145,9 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
                   {help.title}
                 </h3>
                 {help.description && <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{help.description}</p>}
-                <a href={help.cta.href} className="btn-primary mt-6">
+                <SmartLink href={help.cta.href} className="btn-primary mt-6">
                   {help.cta.text}
-                </a>
+                </SmartLink>
               </div>
             </motion.div>
           )}
