@@ -8,6 +8,7 @@ import StatementDarkPanelBoard from "@/components/sections/statement/StatementDa
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 import BeamsBackground from "@/components/backgrounds/BeamsBackground";
+import InteractiveDotsBackground from "@/components/library/osmo/hover/InteractiveDotsBackground";
 import WarpGradientBackground from "@/components/showcase/WarpGradientBackground";
 
 const HERO_PARTICLE_WORDS = ["GrowthMind", "CodeSpace", "Community", "Mentorship"];
@@ -36,6 +37,16 @@ export default function HomePage() {
           className="overflow-hidden"
         >
           <BeamsBackground className="absolute inset-0 -z-[5] text-accent" />
+          <InteractiveDotsBackground
+            gap="1.5em"
+            dotSize="0.16em"
+            colorInactive="color-mix(in srgb, var(--foreground) 18%, transparent)"
+            colorActive="color-mix(in srgb, var(--accent) 90%, transparent)"
+            dotMaxScale={2}
+            pressScale={1.35}
+            hoverRadius={10}
+            className="-z-[3]"
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-[2] bg-[radial-gradient(ellipse_70%_48%_at_50%_20%,color-mix(in_srgb,var(--background)_52%,transparent),transparent)]"
