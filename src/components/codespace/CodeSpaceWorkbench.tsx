@@ -433,7 +433,7 @@ const CodeSpaceWorkbench = () => {
   const currentCode = codeByKey[codeKey] ?? challenge.starter[language];
   const currentNotes = notesById[challenge.id] ?? buildNotesTemplate(challenge);
   const lineCount = useMemo(
-    () => Math.max(12, currentCode.split(/\r?\n/).length),
+    () => Math.max(18, currentCode.split(/\r?\n/).length),
     [currentCode],
   );
 
@@ -588,10 +588,10 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 28 }}
+      initial={reduce ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", bounce: 0.2, duration: 0.9, delay: 0.15 }}
-      className="overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-deep-foreground/10"
+      transition={{ type: "spring", bounce: 0.2, duration: 0.8 }}
+      className="flex min-h-[calc(100svh-7.25rem)] flex-1 flex-col overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-deep-foreground/10"
     >
       {/* Top IDE Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-deep-foreground/10 bg-deep px-4 py-3 sm:px-5">
@@ -640,7 +640,7 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
       </div>
 
       {/* Main 3-column / responsive Workbench */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,14rem)_minmax(0,19rem)_minmax(0,1fr)]">
+      <div className="grid flex-1 grid-cols-1 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,14rem)_minmax(0,19rem)_minmax(0,1fr)]">
         {/* Challenge List */}
         <aside
           aria-label="Practice challenges"
@@ -811,10 +811,10 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
 
           {/* Code / Notes Surface */}
           {activeTab === "code" ? (
-            <div className="flex min-h-[19rem] flex-1 overflow-auto bg-black/25">
+            <div className="flex min-h-[24rem] flex-1 overflow-auto bg-black/25">
               <div
                 aria-hidden="true"
-                className="select-none border-r border-deep-foreground/8 px-3 py-4 text-right font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/30"
+                className="select-none border-r border-deep-foreground/8 px-3 pb-8 pt-4 text-right font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/30"
               >
                 {Array.from({ length: lineCount }, (_, idx) => (
                   <div key={idx}>{idx + 1}</div>
@@ -824,12 +824,14 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
                 ref={editorRef}
                 aria-label={`${challenge.title} ${LANGUAGE_META[language].label} editor`}
                 value={currentCode}
+                rows={lineCount}
+                wrap="off"
                 onChange={(e) => handleCodeChange(e.target.value)}
                 onKeyDown={handleEditorKeyDown}
                 spellCheck={false}
                 autoCapitalize="off"
                 autoCorrect="off"
-                className="min-h-[19rem] w-full flex-1 resize-none bg-transparent p-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground outline-none selection:bg-accent/40"
+                className="min-h-[24rem] w-full flex-1 resize-none overflow-auto whitespace-pre bg-transparent px-4 pb-8 pt-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground outline-none selection:bg-accent/40"
               />
             </div>
           ) : (
@@ -839,7 +841,7 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
               onChange={(e) =>
                 setNotesById((prev) => ({ ...prev, [challenge.id]: e.target.value }))
               }
-              className="min-h-[19rem] w-full flex-1 resize-none bg-black/25 p-5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/90 outline-none"
+              className="min-h-[24rem] w-full flex-1 resize-none bg-black/25 p-5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/90 outline-none"
             />
           )}
 
