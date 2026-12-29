@@ -113,8 +113,8 @@ export default function CodeSpacePage() {
               date: "Sample Track",
               description: "Guided problem ladders across arrays, trees, graphs, dynamic programming, and complexity analysis.",
               href: "#codespace-ide",
-              imageSrc: "photo://software developer coding algorithms on dual dark monitors",
-              imageAlt: "Software developer coding algorithms on dual dark monitors",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-hacker-running-code-apartment-pc-monitors_482257-88591.jpg",
+              imageAlt: "Close up of hacker running code in apartment on PC monitors",
             },
             {
               title: "Frontend UI Engineering",
@@ -122,8 +122,8 @@ export default function CodeSpacePage() {
               date: "Sample Track",
               description: "Build accessible components, interactive layouts, and state-driven widgets with instant preview feedback.",
               href: "#codespace-ide",
-              imageSrc: "photo://modern web interface design running on laptop screen at bright desk",
-              imageAlt: "Modern web interface design running on a laptop screen at a bright desk",
+              imageSrc: "https://img.b2bpic.net/free-photo/salesman-using-isolated-screen-laptop-present-car-addons-options_482257-118432.jpg",
+              imageAlt: "Salesman using isolated screen laptop to present car addons options",
             },
             {
               title: "Resume & Job Alignment",
@@ -131,8 +131,8 @@ export default function CodeSpacePage() {
               date: "Ready Now",
               description: "Turn completed projects and interview prep into a clear, tailored resume ready for technical recruiters.",
               href: "/resume-builder",
-              imageSrc: "photo://clean resume document beside laptop in minimalist study workspace",
-              imageAlt: "Clean resume document beside a laptop in a minimalist study workspace",
+              imageSrc: "https://img.b2bpic.net/free-photo/laptop-glasses-pen-placed-table_23-2147651018.jpg",
+              imageAlt: "Laptop glasses and pen placed on table",
             },
           ]}
         />
