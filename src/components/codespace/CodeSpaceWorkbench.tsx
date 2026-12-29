@@ -63,6 +63,7 @@ const CodeSpaceWorkbench = () => {
   const [htmlRefreshKey, setHtmlRefreshKey] = useState(0);
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const highlightRef = useRef<HTMLPreElement>(null);
+  const lineNumbersRef = useRef<HTMLDivElement>(null);
 
   const langMeta = LANGUAGE_MAP[language];
   const currentCode = codeByLang[language] ?? PLAYGROUND_TEMPLATES[language];
@@ -137,9 +138,14 @@ const CodeSpaceWorkbench = () => {
   };
 
   const handleEditorScroll = () => {
-    if (!editorRef.current || !highlightRef.current) return;
-    highlightRef.current.scrollTop = editorRef.current.scrollTop;
-    highlightRef.current.scrollLeft = editorRef.current.scrollLeft;
+    if (!editorRef.current) return;
+    if (highlightRef.current) {
+      highlightRef.current.scrollTop = editorRef.current.scrollTop;
+      highlightRef.current.scrollLeft = editorRef.current.scrollLeft;
+    }
+    if (lineNumbersRef.current) {
+      lineNumbersRef.current.scrollTop = editorRef.current.scrollTop;
+    }
   };
 
   const handleEditorKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -245,13 +251,13 @@ SELECT * FROM ${tableName} LIMIT 6;`;
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", bounce: 0.2, duration: 0.8 }}
-      className="flex min-h-[calc(100svh-7.25rem)] flex-1 flex-col overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_45%,transparent)] ring-1 ring-deep-foreground/10"
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      className="flex min-h-[calc(100svh-3.5rem-1px)] w-full flex-1 flex-col overflow-hidden bg-deep text-deep-foreground lg:h-full lg:min-h-0"
     >
       {/* Top IDE Chrome Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-deep-foreground/10 bg-deep px-4 py-3 sm:px-5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-deep-foreground/10 bg-deep px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
             <div className="size-2.5 rounded-full bg-deep-foreground/20" />
@@ -286,7 +292,7 @@ SELECT * FROM ${tableName} LIMIT 6;`;
       {/* Quick Language Dock */}
       <div
         aria-label="Quick language switcher"
-        className="flex items-center gap-1.5 overflow-x-auto border-b border-deep-foreground/10 bg-black/20 px-4 py-2 sm:px-5"
+        className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-deep-foreground/10 bg-black/20 px-4 py-2 sm:px-5"
       >
         <span className="mr-1 shrink-0 text-[length:0.6875rem] uppercase tracking-[0.06em] text-deep-foreground/40">
           Languages
@@ -322,7 +328,7 @@ SELECT * FROM ${tableName} LIMIT 6;`;
       {/* Main Workbench Area */}
       <div
         className={cn(
-          "grid flex-1 grid-cols-1",
+          "grid min-h-0 flex-1 grid-cols-1",
           showSideHtmlPreview
             ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
             : showSqlSidebar
@@ -334,7 +340,8 @@ SELECT * FROM ${tableName} LIMIT 6;`;
         {showSqlSidebar && (
           <aside
             aria-label="Sample SQL tables"
-            className="flex flex-col gap-3 border-b border-deep-foreground/10 p-4 lg:border-b-0 lg:border-r"
+            data-lenis-prevent
+            className="flex min-h-0 flex-col gap-3 overflow-y-auto border-b border-deep-foreground/10 p-4 lg:border-b-0 lg:border-r"
           >
             <div className="flex items-center gap-2 text-[length:0.75rem] uppercase tracking-[0.06em] text-deep-foreground/55">
               <Database aria-hidden="true" className="size-3.5 text-teal-300" />
@@ -371,12 +378,12 @@ SELECT * FROM ${tableName} LIMIT 6;`;
         {/* Code Editor & Output Column */}
         <div
           className={cn(
-            "flex min-w-0 flex-col",
+            "flex min-h-0 min-w-0 flex-col",
             showSideHtmlPreview && "border-b border-deep-foreground/10 lg:border-b-0 lg:border-r",
           )}
         >
           {/* File Tab Strip & Utility Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-deep-foreground/10 px-3 py-2">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-deep-foreground/10 px-3 py-2">
             <div className="flex items-center gap-1">
               <div className="inline-flex items-center gap-1.5 rounded-[0.625rem] bg-deep-foreground/12 px-3 py-1.5 text-[length:var(--text-small)] text-deep-foreground">
                 <FileCode2 aria-hidden="true" className={cn("size-3.5", langMeta.accentClass)} />
@@ -454,11 +461,12 @@ SELECT * FROM ${tableName} LIMIT 6;`;
           </div>
 
           {/* Code Surface with Syntax Highlight Overlay */}
-          <div className="relative flex min-h-[25rem] flex-1 overflow-hidden bg-black/30">
+          <div className="relative flex min-h-[22rem] flex-1 overflow-hidden bg-black/30 lg:min-h-0">
             <div
+              ref={lineNumbersRef}
               aria-hidden="true"
               style={codeTypographyStyle}
-              className="select-none border-r border-deep-foreground/8 px-3 pb-8 pt-4 text-right font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/30"
+              className="select-none overflow-hidden border-r border-deep-foreground/8 px-3 pb-8 pt-4 text-right font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/30"
             >
               {Array.from({ length: lineCount }, (_, idx) => (
                 <div
@@ -483,6 +491,7 @@ SELECT * FROM ${tableName} LIMIT 6;`;
               <textarea
                 ref={editorRef}
                 aria-label={`${langMeta.label} code editor`}
+                data-lenis-prevent
                 value={currentCode}
                 rows={lineCount}
                 wrap="off"
@@ -498,14 +507,17 @@ SELECT * FROM ${tableName} LIMIT 6;`;
                 autoCapitalize="off"
                 autoCorrect="off"
                 style={codeTypographyStyle}
-                className="relative z-10 h-full min-h-[25rem] w-full resize-none overflow-auto whitespace-pre bg-transparent px-4 pb-8 pt-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-transparent caret-deep-foreground outline-none selection:bg-accent/40"
+                className="relative z-10 h-full min-h-[22rem] w-full resize-none overflow-auto whitespace-pre bg-transparent px-4 pb-8 pt-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-transparent caret-deep-foreground outline-none selection:bg-accent/40 lg:min-h-0"
               />
             </div>
           </div>
 
           {/* Output Panel (hidden on HTML+CSS since preview lives side-by-side) */}
           {!showSideHtmlPreview && (
-            <div className="border-t border-deep-foreground/10 bg-deep p-4 sm:p-5">
+            <div
+              data-lenis-prevent
+              className="shrink-0 border-t border-deep-foreground/10 bg-deep px-4 py-3.5 sm:px-5 lg:max-h-[15rem] lg:overflow-y-auto"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-deep-foreground/85">
                   {language === "sql" ? (
@@ -649,8 +661,8 @@ SELECT * FROM ${tableName} LIMIT 6;`;
 
         {/* Live HTML + CSS Preview Column */}
         {showSideHtmlPreview && (
-          <div className="flex min-w-0 flex-col bg-black/20">
-            <div className="flex items-center justify-between gap-2 border-b border-deep-foreground/10 px-4 py-2">
+          <div className="flex min-h-0 min-w-0 flex-col bg-black/20">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-deep-foreground/10 px-4 py-2">
               <div className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-deep-foreground/85">
                 <Eye aria-hidden="true" className="size-3.5 text-orange-300" />
                 Live Browser Preview
@@ -684,15 +696,22 @@ SELECT * FROM ${tableName} LIMIT 6;`;
                 </button>
               </div>
             </div>
-            <div className="flex flex-1 items-stretch justify-center p-4">
+            <div
+              className={cn(
+                "flex min-h-0 flex-1 items-stretch justify-center",
+                previewViewport === "mobile" ? "p-4" : "p-0",
+              )}
+            >
               <iframe
                 key={htmlRefreshKey}
                 title="Live HTML and CSS preview"
                 sandbox=""
                 srcDoc={currentCode}
                 className={cn(
-                  "min-h-[26rem] rounded-[0.875rem] border border-deep-foreground/12 bg-white shadow-inner transition-all duration-300",
-                  previewViewport === "mobile" ? "w-[360px] max-w-full" : "w-full",
+                  "h-full min-h-[24rem] bg-white transition-all duration-300 lg:min-h-0",
+                  previewViewport === "mobile"
+                    ? "w-[360px] max-w-full rounded-[0.875rem] border border-deep-foreground/12 shadow-inner"
+                    : "w-full border-0",
                 )}
               />
             </div>
@@ -701,7 +720,7 @@ SELECT * FROM ${tableName} LIMIT 6;`;
       </div>
 
       {/* Bottom IDE Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-deep-foreground/10 bg-black/35 px-4 py-1.5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.6875rem] text-deep-foreground/55 sm:px-5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-deep-foreground/10 bg-black/35 px-4 py-1.5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.6875rem] text-deep-foreground/55 sm:px-5">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 text-deep-foreground/80">
             <span className={cn("size-2 rounded-full", langMeta.dotClass)} aria-hidden="true" />

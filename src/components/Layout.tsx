@@ -8,10 +8,24 @@ export default function Layout() {
   const isCodeSpace = pathname === "/codespace";
 
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="white" data-pattern="glow">
-      <header data-webild-section="Header" className="no-print">
+    <div
+      className={
+        isCodeSpace
+          ? "relative isolate flex min-h-svh flex-col bg-deep text-deep-foreground lg:h-svh lg:overflow-hidden"
+          : "relative isolate flex min-h-svh flex-col bg-background text-foreground"
+      }
+      data-button="pill"
+      data-card="white"
+      data-pattern="glow"
+    >
+      <header
+        data-webild-section="Header"
+        data-tone={isCodeSpace ? "deep" : undefined}
+        className={isCodeSpace ? "no-print shrink-0" : "no-print"}
+      >
         <NavbarFloatingPill
           brand="GrowthMind"
+          fullBleedDark={isCodeSpace}
           navItems={[
             {
               name: "Home",
@@ -41,7 +55,12 @@ export default function Layout() {
           introDelay={isHome ? 1.2 : 0.1}
         />
       </header>
-      <main className="flex-grow" data-button="pill" data-card="white" data-pattern="glow">
+      <main
+        className={isCodeSpace ? "flex min-h-0 flex-1 flex-col" : "flex-grow"}
+        data-button="pill"
+        data-card="white"
+        data-pattern="glow"
+      >
         <Outlet />
       </main>
       {!isCodeSpace && (
