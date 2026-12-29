@@ -7,44 +7,40 @@ import {
   Clock,
   Code2,
   Copy,
+  Database,
+  Download,
+  Eye,
   FileCode2,
   FileText,
   Lightbulb,
+  Maximize2,
+  Minimize2,
+  Monitor,
   Play,
   RotateCcw,
+  Smartphone,
+  Sparkles,
   Terminal,
   XCircle,
 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import LanguagePicker from "./LanguagePicker";
+import {
+  CHALLENGES,
+  LANGUAGE_MAP,
+  LANGUAGES,
+  PINNED_LANGUAGE_IDS,
+  PLAYGROUND_TEMPLATES,
+  type Challenge,
+  type LanguageId,
+} from "./languages";
+import { runSampleSql, SAMPLE_SQL_TABLES, type SqlResult } from "./sqlEngine";
+import { highlightCode } from "./syntaxHighlight";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Language = "javascript" | "typescript" | "python";
-type Difficulty = "Easy" | "Medium";
-
-type TestCase = {
-  label: string;
-  inputDisplay: string;
-  args: unknown[];
-  expected: unknown;
-};
-
-type Challenge = {
-  id: string;
-  title: string;
-  difficulty: Difficulty;
-  category: string;
-  fnName: string;
-  timeComplexity: string;
-  spaceComplexity: string;
-  summary: string;
-  prompt: string;
-  examples: { input: string; output: string; note?: string }[];
-  hint: string;
-  starter: Record<Language, string>;
-  testCases: TestCase[];
-};
+type WorkspaceMode = "challenges" | "playground";
 
 type TestResult = {
   label: string;
@@ -64,319 +60,8 @@ type RunSummary = {
   compileError?: string;
   modeNote?: string;
   isSamplePreview?: boolean;
+  isPlayground?: boolean;
 };
-
-const LANGUAGE_META: Record<Language, { label: string; ext: string }> = {
-  javascript: { label: "JavaScript", ext: "solution.js" },
-  typescript: { label: "TypeScript", ext: "solution.ts" },
-  python: { label: "Python", ext: "solution.py" },
-};
-
-const CHALLENGES: Challenge[] = [
-  {
-    id: "two-sum",
-    title: "Two Sum",
-    difficulty: "Easy",
-    category: "Hash Maps",
-    fnName: "twoSum",
-    timeComplexity: "O(n)",
-    spaceComplexity: "O(n)",
-    summary: "Find two indices in an integer array whose values add up to target.",
-    prompt:
-      "Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target. You may assume each input has exactly one valid pair, and you cannot use the same element twice.",
-    examples: [
-      {
-        input: "nums = [2, 7, 11, 15], target = 9",
-        output: "[0, 1]",
-        note: "nums[0] + nums[1] equals 2 + 7 = 9.",
-      },
-      {
-        input: "nums = [3, 2, 4], target = 6",
-        output: "[1, 2]",
-      },
-    ],
-    hint: "Store each visited number and its index inside a Map. For the current number, check whether (target - num) is already in the Map.",
-    starter: {
-      javascript: `function twoSum(nums, target) {
-  const seen = new Map();
-
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (seen.has(complement)) {
-      return [seen.get(complement), i];
-    }
-    seen.set(nums[i], i);
-  }
-
-  return [];
-}`,
-      typescript: `function twoSum(nums: number[], target: number): number[] {
-  const seen = new Map<number, number>();
-
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (seen.has(complement)) {
-      return [seen.get(complement)!, i];
-    }
-    seen.set(nums[i], i);
-  }
-
-  return [];
-}`,
-      python: `def two_sum(nums: list[int], target: int) -> list[int]:
-    seen: dict[int, int] = {}
-
-    for i, num in enumerate(nums):
-        complement = target - num
-        if complement in seen:
-            return [seen[complement], i]
-        seen[num] = i
-
-    return []`,
-    },
-    testCases: [
-      {
-        label: "Case 1",
-        inputDisplay: "[2, 7, 11, 15], 9",
-        args: [[2, 7, 11, 15], 9],
-        expected: [0, 1],
-      },
-      {
-        label: "Case 2",
-        inputDisplay: "[3, 2, 4], 6",
-        args: [[3, 2, 4], 6],
-        expected: [1, 2],
-      },
-      {
-        label: "Case 3",
-        inputDisplay: "[3, 3], 6",
-        args: [[3, 3], 6],
-        expected: [0, 1],
-      },
-    ],
-  },
-  {
-    id: "valid-parentheses",
-    title: "Valid Parentheses",
-    difficulty: "Easy",
-    category: "Stacks",
-    fnName: "isValid",
-    timeComplexity: "O(n)",
-    spaceComplexity: "O(n)",
-    summary: "Check whether a string of brackets is properly nested and closed.",
-    prompt:
-      "Given a string s containing only the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Every opening bracket must be closed by the same type of bracket in the correct order.",
-    examples: [
-      { input: 's = "()[]{}"', output: "true" },
-      { input: 's = "(]"', output: "false" },
-    ],
-    hint: "Push opening brackets onto a stack. When you see a closing bracket, pop the top item and verify it matches the expected pair.",
-    starter: {
-      javascript: `function isValid(s) {
-  const stack = [];
-  const pairs = { ")": "(", "]": "[", "}": "{" };
-
-  for (const ch of s) {
-    if (ch in pairs) {
-      if (stack.pop() !== pairs[ch]) return false;
-    } else {
-      stack.push(ch);
-    }
-  }
-
-  return stack.length === 0;
-}`,
-      typescript: `function isValid(s: string): boolean {
-  const stack: string[] = [];
-  const pairs: Record<string, string> = { ")": "(", "]": "[", "}": "{" };
-
-  for (const ch of s) {
-    if (ch in pairs) {
-      if (stack.pop() !== pairs[ch]) return false;
-    } else {
-      stack.push(ch);
-    }
-  }
-
-  return stack.length === 0;
-}`,
-      python: `def is_valid(s: str) -> bool:
-    stack: list[str] = []
-    pairs = {")": "(", "]": "[", "}": "{"}
-
-    for ch in s:
-        if ch in pairs:
-            if not stack or stack.pop() != pairs[ch]:
-                return False
-        else:
-            stack.append(ch)
-
-    return len(stack) == 0`,
-    },
-    testCases: [
-      { label: "Case 1", inputDisplay: '"()[]{}"', args: ["()[]{}"], expected: true },
-      { label: "Case 2", inputDisplay: '"({[]})"', args: ["({[]})"], expected: true },
-      { label: "Case 3", inputDisplay: '"(]"', args: ["(]"], expected: false },
-    ],
-  },
-  {
-    id: "binary-search",
-    title: "Binary Search",
-    difficulty: "Easy",
-    category: "Search",
-    fnName: "search",
-    timeComplexity: "O(log n)",
-    spaceComplexity: "O(1)",
-    summary: "Locate a target value inside a sorted array in logarithmic time.",
-    prompt:
-      "Given an array of integers nums sorted in ascending order and an integer target, return its index if found. Otherwise return -1. Aim for O(log n) runtime complexity.",
-    examples: [
-      { input: "nums = [-1, 0, 3, 5, 9, 12], target = 9", output: "4" },
-      { input: "nums = [-1, 0, 3, 5, 9, 12], target = 2", output: "-1" },
-    ],
-    hint: "Maintain left and right pointers. Compare nums[mid] against target and shrink the search window by half each iteration.",
-    starter: {
-      javascript: `function search(nums, target) {
-  let left = 0;
-  let right = nums.length - 1;
-
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-    if (nums[mid] === target) return mid;
-    if (nums[mid] < target) {
-      left = mid + 1;
-    } else {
-      right = mid - 1;
-    }
-  }
-
-  return -1;
-}`,
-      typescript: `function search(nums: number[], target: number): number {
-  let left = 0;
-  let right = nums.length - 1;
-
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-    if (nums[mid] === target) return mid;
-    if (nums[mid] < target) {
-      left = mid + 1;
-    } else {
-      right = mid - 1;
-    }
-  }
-
-  return -1;
-}`,
-      python: `def search(nums: list[int], target: int) -> int:
-    left, right = 0, len(nums) - 1
-
-    while left <= right:
-        mid = (left + right) // 2
-        if nums[mid] == target:
-            return mid
-        if nums[mid] < target:
-            left = mid + 1
-        else:
-            right = mid - 1
-
-    return -1`,
-    },
-    testCases: [
-      {
-        label: "Case 1",
-        inputDisplay: "[-1, 0, 3, 5, 9, 12], 9",
-        args: [[-1, 0, 3, 5, 9, 12], 9],
-        expected: 4,
-      },
-      {
-        label: "Case 2",
-        inputDisplay: "[-1, 0, 3, 5, 9, 12], 2",
-        args: [[-1, 0, 3, 5, 9, 12], 2],
-        expected: -1,
-      },
-      {
-        label: "Case 3",
-        inputDisplay: "[5], 5",
-        args: [[5], 5],
-        expected: 0,
-      },
-    ],
-  },
-  {
-    id: "group-anagrams",
-    title: "Group Anagrams",
-    difficulty: "Medium",
-    category: "Strings",
-    fnName: "groupAnagrams",
-    timeComplexity: "O(n · k log k)",
-    spaceComplexity: "O(n · k)",
-    summary: "Bucket words that share the exact same letters into grouped arrays.",
-    prompt:
-      "Given an array of strings strs, group the anagrams together. Return an array of string groups. Order of groups and words inside groups does not affect acceptance.",
-    examples: [
-      {
-        input: 'strs = ["eat", "tea", "tan", "ate", "nat", "bat"]',
-        output: '[["ate","eat","tea"],["bat"],["nat","tan"]]',
-      },
-    ],
-    hint: "Sort the characters of each word to build a canonical key, then append the word to the array stored under that key in a Map.",
-    starter: {
-      javascript: `function groupAnagrams(strs) {
-  const groups = new Map();
-
-  for (const word of strs) {
-    const key = word.split("").sort().join("");
-    const bucket = groups.get(key) ?? [];
-    bucket.push(word);
-    groups.set(key, bucket);
-  }
-
-  return Array.from(groups.values());
-}`,
-      typescript: `function groupAnagrams(strs: string[]): string[][] {
-  const groups = new Map<string, string[]>();
-
-  for (const word of strs) {
-    const key = word.split("").sort().join("");
-    const bucket = groups.get(key) ?? [];
-    bucket.push(word);
-    groups.set(key, bucket);
-  }
-
-  return Array.from(groups.values());
-}`,
-      python: `def group_anagrams(strs: list[str]) -> list[list[str]]:
-    groups: dict[str, list[str]] = {}
-
-    for word in strs:
-        key = "".join(sorted(word))
-        groups.setdefault(key, []).append(word)
-
-    return list(groups.values())`,
-    },
-    testCases: [
-      {
-        label: "Case 1",
-        inputDisplay: '["eat","tea","tan","ate","nat","bat"]',
-        args: [["eat", "tea", "tan", "ate", "nat", "bat"]],
-        expected: [["ate", "eat", "tea"], ["nat", "tan"], ["bat"]],
-      },
-      {
-        label: "Case 2",
-        inputDisplay: '[""]',
-        args: [[""]],
-        expected: [[""]],
-      },
-      {
-        label: "Case 3",
-        inputDisplay: '["a"]',
-        args: [["a"]],
-        expected: [["a"]],
-      },
-    ],
-  },
-];
 
 const formatValue = (value: unknown): string => {
   try {
@@ -414,40 +99,97 @@ ${challenge.hint}
 
 const CodeSpaceWorkbench = () => {
   const reduce = useReducedMotion();
+  const [mode, setMode] = useState<WorkspaceMode>("challenges");
   const [challengeId, setChallengeId] = useState<string>(CHALLENGES[0].id);
-  const [language, setLanguage] = useState<Language>("javascript");
+  const [language, setLanguage] = useState<LanguageId>("javascript");
   const [activeTab, setActiveTab] = useState<"code" | "notes">("code");
   const [showHint, setShowHint] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [fontSize, setFontSize] = useState<13 | 14 | 15>(13);
+  const [previewViewport, setPreviewViewport] = useState<"desktop" | "mobile">("desktop");
+  const [cursorPos, setCursorPos] = useState<{ line: number; col: number }>({ line: 1, col: 1 });
   const [codeByKey, setCodeByKey] = useState<Record<string, string>>({});
   const [notesById, setNotesById] = useState<Record<string, string>>({});
   const [runSummary, setRunSummary] = useState<RunSummary | null>(null);
+  const [sqlResult, setSqlResult] = useState<SqlResult | null>(null);
+  const [htmlRefreshKey, setHtmlRefreshKey] = useState(0);
   const editorRef = useRef<HTMLTextAreaElement>(null);
+  const highlightRef = useRef<HTMLPreElement>(null);
+
+  const langMeta = LANGUAGE_MAP[language];
 
   const challenge = useMemo(
     () => CHALLENGES.find((item) => item.id === challengeId) ?? CHALLENGES[0],
     [challengeId],
   );
 
-  const codeKey = `${challenge.id}:${language}`;
-  const currentCode = codeByKey[codeKey] ?? challenge.starter[language];
+  const codeKey =
+    mode === "playground" ? `playground:${language}` : `${challenge.id}:${language}`;
+
+  const currentCode =
+    codeByKey[codeKey] ??
+    (mode === "playground" ? PLAYGROUND_TEMPLATES[language] : challenge.starter[language]);
+
   const currentNotes = notesById[challenge.id] ?? buildNotesTemplate(challenge);
-  const lineCount = useMemo(
-    () => Math.max(18, currentCode.split(/\r?\n/).length),
-    [currentCode],
+
+  const lines = useMemo(() => currentCode.replaceAll("\r\n", "\n").split("\n"), [currentCode]);
+  const lineCount = Math.max(18, lines.length);
+
+  const highlightedNodes = useMemo(
+    () => highlightCode(currentCode, language),
+    [currentCode, language],
   );
+
+  // Show default pinned languages + current custom choice if it's not already pinned
+  const dockLanguageIds = useMemo<LanguageId[]>(() => {
+    if (PINNED_LANGUAGE_IDS.includes(language)) return PINNED_LANGUAGE_IDS;
+    return [language, ...PINNED_LANGUAGE_IDS];
+  }, [language]);
+
+  const activeFileName = useMemo(() => {
+    if (mode === "playground") return langMeta.fileName;
+    if (language === "htmlcss" || language === "sql") return langMeta.fileName;
+    return `${challenge.id}.${langMeta.ext}`;
+  }, [mode, langMeta, language, challenge.id]);
+
+  const syncCursor = (target: HTMLTextAreaElement) => {
+    const upto = target.value.slice(0, target.selectionStart);
+    const split = upto.replaceAll("\r\n", "\n").split("\n");
+    setCursorPos({ line: split.length, col: (split[split.length - 1]?.length ?? 0) + 1 });
+  };
 
   const handleSelectChallenge = (id: string) => {
     setChallengeId(id);
     setShowHint(false);
     setRunSummary(null);
+    setSqlResult(null);
     setActiveTab("code");
+    setCursorPos({ line: 1, col: 1 });
   };
 
-  const handleLanguageChange = (nextLang: Language) => {
+  const handleModeChange = (nextMode: WorkspaceMode) => {
+    setMode(nextMode);
+    setRunSummary(null);
+    setSqlResult(null);
+    setActiveTab("code");
+    setCursorPos({ line: 1, col: 1 });
+  };
+
+  const handleLanguageChange = (nextLang: LanguageId) => {
     setLanguage(nextLang);
     setRunSummary(null);
+    setSqlResult(null);
     setActiveTab("code");
+    setCursorPos({ line: 1, col: 1 });
+    if (nextLang === "sql") {
+      const nextKey =
+        mode === "playground" ? `playground:${nextLang}` : `${challenge.id}:${nextLang}`;
+      const starterSql =
+        codeByKey[nextKey] ??
+        (mode === "playground" ? PLAYGROUND_TEMPLATES.sql : challenge.starter.sql);
+      setSqlResult(runSampleSql(starterSql));
+    }
   };
 
   const handleCodeChange = (value: string) => {
@@ -461,6 +203,7 @@ const CodeSpaceWorkbench = () => {
       return next;
     });
     setRunSummary(null);
+    setSqlResult(null);
   };
 
   const handleCopy = async () => {
@@ -473,24 +216,75 @@ const CodeSpaceWorkbench = () => {
     }
   };
 
+  const handleDownload = () => {
+    const blob = new Blob([currentCode], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = activeFileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleEditorScroll = () => {
+    if (!editorRef.current || !highlightRef.current) return;
+    highlightRef.current.scrollTop = editorRef.current.scrollTop;
+    highlightRef.current.scrollLeft = editorRef.current.scrollLeft;
+  };
+
   const handleEditorKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key !== "Tab") return;
-    e.preventDefault();
-    const target = e.currentTarget;
-    const start = target.selectionStart;
-    const end = target.selectionEnd;
-    const next = `${currentCode.slice(0, start)}  ${currentCode.slice(end)}`;
-    handleCodeChange(next);
-    requestAnimationFrame(() => {
-      if (editorRef.current) {
-        editorRef.current.selectionStart = start + 2;
-        editorRef.current.selectionEnd = start + 2;
-      }
-    });
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const target = e.currentTarget;
+      const start = target.selectionStart;
+      const end = target.selectionEnd;
+      const next = `${currentCode.slice(0, start)}  ${currentCode.slice(end)}`;
+      handleCodeChange(next);
+      requestAnimationFrame(() => {
+        if (editorRef.current) {
+          editorRef.current.selectionStart = start + 2;
+          editorRef.current.selectionEnd = start + 2;
+          syncCursor(editorRef.current);
+        }
+      });
+    }
+  };
+
+  const handleInsertSqlTableQuery = (tableName: string) => {
+    const q = `-- Inspect all rows from ${tableName}
+SELECT * FROM ${tableName} LIMIT 6;`;
+    handleCodeChange(q);
+    setSqlResult(runSampleSql(q));
   };
 
   const handleRun = () => {
-    if (language !== "javascript") {
+    if (langMeta.runtime === "live-html") {
+      setHtmlRefreshKey((k) => k + 1);
+      return;
+    }
+
+    if (langMeta.runtime === "live-sql") {
+      setSqlResult(runSampleSql(currentCode));
+      return;
+    }
+
+    if (langMeta.runtime === "editor-only") {
+      if (mode === "playground") {
+        setRunSummary({
+          passed: 0,
+          total: 0,
+          durationMs: 0,
+          logs: [],
+          results: [],
+          isSamplePreview: true,
+          isPlayground: true,
+          modeNote: `This browser workspace executes JavaScript, HTML + CSS, and basic SQL live. ${langMeta.label} (${langMeta.versionLabel}) gives you full syntax highlighting, starter code, copy, and download (${activeFileName}) to run locally.`,
+        });
+        return;
+      }
+
       setRunSummary({
         passed: 0,
         total: challenge.testCases.length,
@@ -504,19 +298,60 @@ const CodeSpaceWorkbench = () => {
           passed: true,
         })),
         isSamplePreview: true,
-        modeNote: `Preview runner executes JavaScript live in the browser. ${LANGUAGE_META[language].label} shows sample expected outputs only — edits are not executed. Switch to JavaScript to run your code live.`,
+        modeNote: `Live execution in the browser runs JavaScript, HTML + CSS, and SQL. ${langMeta.label} displays sample expected test cases only — copy or download ${activeFileName} to run with your local compiler.`,
       });
       return;
     }
 
+    // Live JavaScript execution
     const logs: string[] = [];
     const safeConsole = {
       log: (...args: unknown[]) => {
         logs.push(args.map((a) => (typeof a === "string" ? a : formatValue(a))).join(" "));
       },
+      warn: (...args: unknown[]) => {
+        logs.push(
+          `warn: ${args.map((a) => (typeof a === "string" ? a : formatValue(a))).join(" ")}`,
+        );
+      },
+      error: (...args: unknown[]) => {
+        logs.push(
+          `error: ${args.map((a) => (typeof a === "string" ? a : formatValue(a))).join(" ")}`,
+        );
+      },
     };
 
     const startTime = performance.now();
+
+    if (mode === "playground") {
+      try {
+        const runner = new Function("console", `"use strict";
+${currentCode}`) as (
+          consoleObj: typeof safeConsole,
+        ) => void;
+        runner(safeConsole);
+        setRunSummary({
+          passed: 0,
+          total: 0,
+          durationMs: Math.max(0.1, Math.round((performance.now() - startTime) * 10) / 10),
+          logs: logs.length > 0 ? logs : ["Executed successfully (no console.log output)."],
+          results: [],
+          isPlayground: true,
+        });
+      } catch (err) {
+        setRunSummary({
+          passed: 0,
+          total: 0,
+          durationMs: Math.round((performance.now() - startTime) * 10) / 10,
+          logs,
+          results: [],
+          isPlayground: true,
+          compileError: err instanceof Error ? err.message : String(err),
+        });
+      }
+      return;
+    }
+
     try {
       const factory = new Function(
         "console",
@@ -586,168 +421,316 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
     }
   };
 
+  const runButtonLabel =
+    langMeta.runtime === "live-html"
+      ? "Refresh Preview"
+      : langMeta.runtime === "live-sql"
+        ? "Run Query"
+        : langMeta.runtime === "live-js"
+          ? mode === "playground"
+            ? "Run Code"
+            : "Run Tests"
+          : mode === "playground"
+            ? "Run Info"
+            : "Sample Cases";
+
+  const showSidebar =
+    !focusMode &&
+    ((mode === "challenges" && language !== "htmlcss") ||
+      (mode === "playground" && language === "sql"));
+
+  const showSideHtmlPreview = language === "htmlcss";
+
+  const codeTypographyStyle = {
+    fontSize: `${fontSize}px`,
+    lineHeight: 1.65,
+  };
+
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", bounce: 0.2, duration: 0.8 }}
-      className="flex min-h-[calc(100svh-7.25rem)] flex-1 flex-col overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-deep-foreground/10"
+      className="flex min-h-[calc(100svh-7.25rem)] flex-1 flex-col overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_45%,transparent)] ring-1 ring-deep-foreground/10"
     >
       {/* Top IDE Chrome Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-deep-foreground/10 bg-deep px-4 py-3 sm:px-5">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
             <div className="size-2.5 rounded-full bg-deep-foreground/20" />
             <div className="size-2.5 rounded-full bg-deep-foreground/20" />
-            <div className="size-2.5 rounded-full bg-accent/80" />
+            <div className="size-2.5 rounded-full bg-accent/85" />
           </div>
+
           <div className="flex min-w-0 items-center gap-2 rounded-full bg-deep-foreground/8 px-3 py-1 text-[length:var(--text-small)] text-deep-foreground/85">
             <Code2 aria-hidden="true" className="size-3.5 shrink-0 text-accent" strokeWidth={1.75} />
-            <span className="truncate">growthmind-codespace / {challenge.id}</span>
+            <span className="truncate">
+              codespace / {mode === "playground" ? "playground" : challenge.id}
+            </span>
+          </div>
+
+          {/* Mode Toggle */}
+          <div
+            className="flex rounded-[0.75rem] bg-deep-foreground/8 p-0.5"
+            role="tablist"
+            aria-label="Workspace mode"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "challenges"}
+              onClick={() => handleModeChange("challenges")}
+              className={cn(
+                "cursor-pointer rounded-[0.625rem] px-3 py-1 text-[length:0.75rem] font-medium transition-colors duration-200",
+                mode === "challenges"
+                  ? "bg-deep-foreground/16 text-deep-foreground"
+                  : "text-deep-foreground/55 hover:text-deep-foreground",
+              )}
+            >
+              Challenges
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "playground"}
+              onClick={() => handleModeChange("playground")}
+              className={cn(
+                "cursor-pointer rounded-[0.625rem] px-3 py-1 text-[length:0.75rem] font-medium transition-colors duration-200",
+                mode === "playground"
+                  ? "bg-deep-foreground/16 text-deep-foreground"
+                  : "text-deep-foreground/55 hover:text-deep-foreground",
+              )}
+            >
+              Playground
+            </button>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-[0.75rem] bg-deep-foreground/8 p-0.5" role="tablist" aria-label="Language">
-            {(Object.keys(LANGUAGE_META) as Language[]).map((lang) => (
-              <button
-                key={lang}
-                type="button"
-                role="tab"
-                aria-selected={language === lang}
-                onClick={() => handleLanguageChange(lang)}
-                className={cn(
-                  "cursor-pointer rounded-[0.625rem] px-3 py-1 text-[length:var(--text-small)] transition-colors duration-200",
-                  language === lang
-                    ? "bg-accent text-accent-foreground"
-                    : "text-deep-foreground/65 hover:text-deep-foreground",
-                )}
-              >
-                {LANGUAGE_META[lang].label}
-              </button>
-            ))}
-          </div>
+          <LanguagePicker value={language} onChange={handleLanguageChange} />
 
           <button
             type="button"
             onClick={handleRun}
             className="inline-flex cursor-pointer items-center gap-2 rounded-[0.75rem] bg-accent px-4 py-1.5 text-[length:var(--text-small)] font-medium text-accent-foreground transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
           >
-            <Play aria-hidden="true" className="size-3.5 fill-current" />
-            Run Tests
+            {langMeta.runtime === "live-html" ? (
+              <Eye aria-hidden="true" className="size-3.5" />
+            ) : (
+              <Play aria-hidden="true" className="size-3.5 fill-current" />
+            )}
+            {runButtonLabel}
           </button>
         </div>
       </div>
 
-      {/* Main 3-column / responsive Workbench */}
-      <div className="grid flex-1 grid-cols-1 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,14rem)_minmax(0,19rem)_minmax(0,1fr)]">
-        {/* Challenge List */}
-        <aside
-          aria-label="Practice challenges"
-          className="border-b border-deep-foreground/10 p-3 lg:col-span-2 xl:col-span-1 xl:border-b-0 xl:border-r"
-        >
-          <p className="px-2 pb-2 text-[length:0.75rem] uppercase tracking-[0.06em] text-deep-foreground/50">
-            Sample Exercises
-          </p>
-          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-1">
-            {CHALLENGES.map((item) => {
-              const active = item.id === challenge.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectChallenge(item.id)}
-                  className={cn(
-                    "group flex w-full cursor-pointer items-center justify-between gap-2 rounded-[0.75rem] px-3 py-2.5 text-left transition-colors duration-200",
-                    active
-                      ? "bg-deep-foreground/12 text-deep-foreground"
-                      : "text-deep-foreground/65 hover:bg-deep-foreground/6 hover:text-deep-foreground",
-                  )}
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-[length:var(--text-small)] font-medium">{item.title}</p>
-                    <p className="mt-0.5 text-[length:0.75rem] text-deep-foreground/45">
-                      {item.difficulty} · {item.category}
-                    </p>
-                  </div>
-                  <ChevronRight
-                    aria-hidden="true"
-                    className={cn(
-                      "size-4 shrink-0 transition-transform duration-200",
-                      active ? "translate-x-0.5 text-accent" : "opacity-30 group-hover:opacity-70",
-                    )}
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-
-        {/* Problem Statement */}
-        <div className="flex flex-col gap-5 border-b border-deep-foreground/10 p-5 lg:border-b-0 lg:border-r">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-accent/20 px-2.5 py-0.5 text-[length:0.75rem] font-medium text-[color-mix(in_srgb,var(--accent)_35%,var(--deep-foreground))] ring-1 ring-accent/35">
-                {challenge.difficulty}
-              </span>
-              <span className="rounded-full bg-deep-foreground/10 px-2.5 py-0.5 text-[length:0.75rem] text-deep-foreground/75">
-                {challenge.category}
-              </span>
-            </div>
-            <h3 className="mt-3 text-[length:calc(var(--text-h3)*0.8)] leading-[1.25] tracking-[-0.02em] text-deep-foreground">
-              {challenge.title}
-            </h3>
-            <p className="mt-3 text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/72">
-              {challenge.prompt}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2.5">
-            {challenge.examples.map((ex, idx) => (
-              <div
-                key={`${challenge.id}-ex-${idx}`}
-                className="rounded-[0.75rem] bg-deep-foreground/6 p-3 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem] leading-[1.55]"
-              >
-                <p className="text-deep-foreground/50">Example {idx + 1}</p>
-                <p className="mt-1 text-deep-foreground/90">Input: {ex.input}</p>
-                <p className="text-[color-mix(in_srgb,var(--accent)_35%,var(--deep-foreground))]">Output: {ex.output}</p>
-                {ex.note && (
-                  <p className="mt-1 font-[family-name:var(--font-body)] text-deep-foreground/55">
-                    {ex.note}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-[length:0.75rem] text-deep-foreground/55">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock aria-hidden="true" className="size-3.5" />
-              Time {challenge.timeComplexity}
-            </span>
-            <span>Space {challenge.spaceComplexity}</span>
-          </div>
-
-          <div className="mt-auto">
+      {/* Quick Language Dock */}
+      <div
+        aria-label="Quick language switcher"
+        className="flex items-center gap-1.5 overflow-x-auto border-b border-deep-foreground/10 bg-black/20 px-4 py-2 sm:px-5"
+      >
+        <span className="mr-1 shrink-0 text-[length:0.6875rem] uppercase tracking-[0.06em] text-deep-foreground/40">
+          Languages
+        </span>
+        {dockLanguageIds.map((id) => {
+          const item = LANGUAGE_MAP[id];
+          const active = id === language;
+          return (
             <button
+              key={id}
               type="button"
-              onClick={() => setShowHint((v) => !v)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-deep-foreground/8 px-3.5 py-1.5 text-[length:var(--text-small)] text-deep-foreground/80 transition-colors duration-200 hover:bg-deep-foreground/14"
+              onClick={() => handleLanguageChange(id)}
+              className={cn(
+                "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[length:0.75rem] transition-colors duration-150",
+                active
+                  ? "border-accent/60 bg-accent/20 text-deep-foreground"
+                  : "border-transparent bg-deep-foreground/6 text-deep-foreground/65 hover:border-deep-foreground/15 hover:text-deep-foreground",
+              )}
             >
-              <Lightbulb aria-hidden="true" className="size-3.5 text-accent" />
-              {showHint ? "Hide Hint" : "Show Hint"}
+              <span className={cn("size-1.5 rounded-full", item.dotClass)} aria-hidden="true" />
+              <span>{item.label}</span>
+              {item.runtime !== "editor-only" && (
+                <Sparkles aria-hidden="true" className="size-2.5 text-emerald-300" />
+              )}
             </button>
-            {showHint && (
-              <p className="mt-3 rounded-[0.75rem] border border-accent/25 bg-accent/10 p-3 text-[length:var(--text-small)] leading-[1.55] text-deep-foreground/85">
-                {challenge.hint}
-              </p>
-            )}
-          </div>
-        </div>
+          );
+        })}
+        <span className="ml-auto shrink-0 pl-2 text-[length:0.6875rem] text-deep-foreground/40">
+          +{LANGUAGES.length - dockLanguageIds.length} more in selector
+        </span>
+      </div>
 
-        {/* Editor & Terminal */}
-        <div className="flex min-w-0 flex-col">
-          {/* File Tab Strip */}
+      {/* Main Workbench Area */}
+      <div
+        className={cn(
+          "grid flex-1 grid-cols-1",
+          showSideHtmlPreview
+            ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+            : showSidebar && mode === "challenges"
+              ? "lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,14rem)_minmax(0,19rem)_minmax(0,1fr)]"
+              : showSidebar && mode === "playground"
+                ? "lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]"
+                : "grid-cols-1",
+        )}
+      >
+        {/* Challenges List Sidebar */}
+        {showSidebar && mode === "challenges" && (
+          <aside
+            aria-label="Practice challenges"
+            className="border-b border-deep-foreground/10 p-3 lg:col-span-2 xl:col-span-1 xl:border-b-0 xl:border-r"
+          >
+            <p className="px-2 pb-2 text-[length:0.75rem] uppercase tracking-[0.06em] text-deep-foreground/50">
+              Sample Exercises
+            </p>
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-1">
+              {CHALLENGES.map((item) => {
+                const active = item.id === challenge.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectChallenge(item.id)}
+                    className={cn(
+                      "group flex w-full cursor-pointer items-center justify-between gap-2 rounded-[0.75rem] px-3 py-2.5 text-left transition-colors duration-200",
+                      active
+                        ? "bg-deep-foreground/12 text-deep-foreground"
+                        : "text-deep-foreground/65 hover:bg-deep-foreground/6 hover:text-deep-foreground",
+                    )}
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[length:var(--text-small)] font-medium">
+                        {item.title}
+                      </p>
+                      <p className="mt-0.5 text-[length:0.75rem] text-deep-foreground/45">
+                        {item.difficulty} · {item.category}
+                      </p>
+                    </div>
+                    <ChevronRight
+                      aria-hidden="true"
+                      className={cn(
+                        "size-4 shrink-0 transition-transform duration-200",
+                        active ? "translate-x-0.5 text-accent" : "opacity-30 group-hover:opacity-70",
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+        )}
+
+        {/* SQL Schema Sidebar (Playground & Challenges SQL mode) */}
+        {showSidebar && language === "sql" && (
+          <aside
+            aria-label="Sample SQL tables"
+            className="flex flex-col gap-3 border-b border-deep-foreground/10 p-4 lg:border-b-0 lg:border-r"
+          >
+            <div className="flex items-center gap-2 text-[length:0.75rem] uppercase tracking-[0.06em] text-deep-foreground/55">
+              <Database aria-hidden="true" className="size-3.5 text-teal-300" />
+              Sample Tables
+            </div>
+            <p className="text-[length:0.75rem] leading-[1.5] text-deep-foreground/55">
+              Click any table to preview its rows with a live query.
+            </p>
+            <div className="flex flex-col gap-2">
+              {SAMPLE_SQL_TABLES.map((tbl) => (
+                <button
+                  key={tbl.name}
+                  type="button"
+                  onClick={() => handleInsertSqlTableQuery(tbl.name)}
+                  className="cursor-pointer rounded-[0.75rem] border border-deep-foreground/10 bg-deep-foreground/5 p-3 text-left transition-colors hover:border-teal-300/40 hover:bg-deep-foreground/10"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:var(--text-small)] font-medium text-teal-300">
+                      {tbl.name}
+                    </span>
+                    <span className="text-[length:0.6875rem] text-deep-foreground/45">
+                      {tbl.rows.length} rows
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.6875rem] leading-[1.5] text-deep-foreground/55">
+                    {tbl.columns.join(", ")}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </aside>
+        )}
+
+        {/* Problem Statement Column (Challenges mode, non-SQL, non-HTML) */}
+        {showSidebar && mode === "challenges" && language !== "sql" && (
+          <div className="flex flex-col gap-5 border-b border-deep-foreground/10 p-5 lg:border-b-0 lg:border-r">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-accent/20 px-2.5 py-0.5 text-[length:0.75rem] font-medium text-[color-mix(in_srgb,var(--accent)_35%,var(--deep-foreground))] ring-1 ring-accent/35">
+                  {challenge.difficulty}
+                </span>
+                <span className="rounded-full bg-deep-foreground/10 px-2.5 py-0.5 text-[length:0.75rem] text-deep-foreground/75">
+                  {challenge.category}
+                </span>
+              </div>
+              <h3 className="mt-3 text-[length:calc(var(--text-h3)*0.8)] leading-[1.25] tracking-[-0.02em] text-deep-foreground">
+                {challenge.title}
+              </h3>
+              <p className="mt-3 text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/72">
+                {challenge.prompt}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              {challenge.examples.map((ex, idx) => (
+                <div
+                  key={`${challenge.id}-ex-${idx}`}
+                  className="rounded-[0.75rem] bg-deep-foreground/6 p-3 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem] leading-[1.55]"
+                >
+                  <p className="text-deep-foreground/50">Example {idx + 1}</p>
+                  <p className="mt-1 text-deep-foreground/90">Input: {ex.input}</p>
+                  <p className="text-[color-mix(in_srgb,var(--accent)_35%,var(--deep-foreground))]">
+                    Output: {ex.output}
+                  </p>
+                  {ex.note && (
+                    <p className="mt-1 font-[family-name:var(--font-body)] text-deep-foreground/55">
+                      {ex.note}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 text-[length:0.75rem] text-deep-foreground/55">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock aria-hidden="true" className="size-3.5" />
+                Time {challenge.timeComplexity}
+              </span>
+              <span>Space {challenge.spaceComplexity}</span>
+            </div>
+
+            <div className="mt-auto">
+              <button
+                type="button"
+                onClick={() => setShowHint((v) => !v)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-deep-foreground/8 px-3.5 py-1.5 text-[length:var(--text-small)] text-deep-foreground/80 transition-colors duration-200 hover:bg-deep-foreground/14"
+              >
+                <Lightbulb aria-hidden="true" className="size-3.5 text-accent" />
+                {showHint ? "Hide Hint" : "Show Hint"}
+              </button>
+              {showHint && (
+                <p className="mt-3 rounded-[0.75rem] border border-accent/25 bg-accent/10 p-3 text-[length:var(--text-small)] leading-[1.55] text-deep-foreground/85">
+                  {challenge.hint}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Code Editor & Output Column */}
+        <div
+          className={cn(
+            "flex min-w-0 flex-col",
+            showSideHtmlPreview && "border-b border-deep-foreground/10 lg:border-b-0 lg:border-r",
+          )}
+        >
+          {/* File Tab Strip & Utility Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-deep-foreground/10 px-3 py-2">
             <div className="flex items-center gap-1">
               <button
@@ -760,79 +743,148 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
                     : "text-deep-foreground/55 hover:text-deep-foreground",
                 )}
               >
-                <FileCode2 aria-hidden="true" className="size-3.5 text-accent" />
-                {LANGUAGE_META[language].ext}
+                <FileCode2 aria-hidden="true" className={cn("size-3.5", langMeta.accentClass)} />
+                {activeFileName}
               </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab("notes")}
-                className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-[0.625rem] px-3 py-1.5 text-[length:var(--text-small)] transition-colors duration-200",
-                  activeTab === "notes"
-                    ? "bg-deep-foreground/12 text-deep-foreground"
-                    : "text-deep-foreground/55 hover:text-deep-foreground",
-                )}
-              >
-                <FileText aria-hidden="true" className="size-3.5" />
-                notes.md
-              </button>
+              {mode === "challenges" && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("notes")}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1.5 rounded-[0.625rem] px-3 py-1.5 text-[length:var(--text-small)] transition-colors duration-200",
+                    activeTab === "notes"
+                      ? "bg-deep-foreground/12 text-deep-foreground"
+                      : "text-deep-foreground/55 hover:text-deep-foreground",
+                  )}
+                >
+                  <FileText aria-hidden="true" className="size-3.5" />
+                  notes.md
+                </button>
+              )}
             </div>
 
-            {activeTab === "code" && (
-              <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
+              {activeTab === "code" && (
+                <>
+                  <div className="mr-1 hidden items-center rounded-[0.5rem] bg-deep-foreground/6 p-0.5 sm:flex">
+                    <button
+                      type="button"
+                      onClick={() => setFontSize((s) => (s === 13 ? 13 : ((s - 1) as 13 | 14 | 15)))}
+                      aria-label="Decrease font size"
+                      className="cursor-pointer rounded px-1.5 py-0.5 text-[length:0.6875rem] text-deep-foreground/60 hover:text-deep-foreground"
+                    >
+                      A-
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFontSize((s) => (s === 15 ? 15 : ((s + 1) as 13 | 14 | 15)))}
+                      aria-label="Increase font size"
+                      className="cursor-pointer rounded px-1.5 py-0.5 text-[length:0.6875rem] text-deep-foreground/60 hover:text-deep-foreground"
+                    >
+                      A+
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[0.625rem] px-2 py-1 text-[length:0.75rem] text-deep-foreground/65 transition-colors hover:bg-deep-foreground/8 hover:text-deep-foreground"
+                  >
+                    {copied ? (
+                      <>
+                        <Check aria-hidden="true" className="size-3.5 text-emerald-300" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy aria-hidden="true" className="size-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownload}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[0.625rem] px-2 py-1 text-[length:0.75rem] text-deep-foreground/65 transition-colors hover:bg-deep-foreground/8 hover:text-deep-foreground"
+                  >
+                    <Download aria-hidden="true" className="size-3.5" />
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[0.625rem] px-2 py-1 text-[length:0.75rem] text-deep-foreground/65 transition-colors hover:bg-deep-foreground/8 hover:text-deep-foreground"
+                  >
+                    <RotateCcw aria-hidden="true" className="size-3.5" />
+                    Reset
+                  </button>
+                </>
+              )}
+              {!showSideHtmlPreview && (mode === "challenges" || language === "sql") && (
                 <button
                   type="button"
-                  onClick={handleCopy}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[0.625rem] px-2.5 py-1 text-[length:0.75rem] text-deep-foreground/65 transition-colors hover:bg-deep-foreground/8 hover:text-deep-foreground"
+                  onClick={() => setFocusMode((f) => !f)}
+                  aria-label={focusMode ? "Show sidebar" : "Focus editor"}
+                  className="hidden cursor-pointer items-center gap-1 rounded-[0.625rem] px-2 py-1 text-[length:0.75rem] text-deep-foreground/65 transition-colors hover:bg-deep-foreground/8 hover:text-deep-foreground lg:inline-flex"
                 >
-                  {copied ? (
-                    <>
-                      <Check aria-hidden="true" className="size-3.5 text-accent" />
-                      Copied
-                    </>
+                  {focusMode ? (
+                    <Minimize2 aria-hidden="true" className="size-3.5" />
                   ) : (
-                    <>
-                      <Copy aria-hidden="true" className="size-3.5" />
-                      Copy
-                    </>
+                    <Maximize2 aria-hidden="true" className="size-3.5" />
                   )}
                 </button>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[0.625rem] px-2.5 py-1 text-[length:0.75rem] text-deep-foreground/65 transition-colors hover:bg-deep-foreground/8 hover:text-deep-foreground"
-                >
-                  <RotateCcw aria-hidden="true" className="size-3.5" />
-                  Reset
-                </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
-          {/* Code / Notes Surface */}
+          {/* Code / Notes Surface with Syntax Highlight Overlay */}
           {activeTab === "code" ? (
-            <div className="flex min-h-[24rem] flex-1 overflow-auto bg-black/25">
+            <div className="relative flex min-h-[25rem] flex-1 overflow-hidden bg-black/30">
               <div
                 aria-hidden="true"
-                className="select-none border-r border-deep-foreground/8 px-3 pb-8 pt-4 text-right font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/30"
+                style={codeTypographyStyle}
+                className="select-none border-r border-deep-foreground/8 px-3 pb-8 pt-4 text-right font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/30"
               >
                 {Array.from({ length: lineCount }, (_, idx) => (
-                  <div key={idx}>{idx + 1}</div>
+                  <div
+                    key={idx}
+                    className={cn(cursorPos.line === idx + 1 && "text-deep-foreground/75")}
+                  >
+                    {idx + 1}
+                  </div>
                 ))}
               </div>
-              <textarea
-                ref={editorRef}
-                aria-label={`${challenge.title} ${LANGUAGE_META[language].label} editor`}
-                value={currentCode}
-                rows={lineCount}
-                wrap="off"
-                onChange={(e) => handleCodeChange(e.target.value)}
-                onKeyDown={handleEditorKeyDown}
-                spellCheck={false}
-                autoCapitalize="off"
-                autoCorrect="off"
-                className="min-h-[24rem] w-full flex-1 resize-none overflow-auto whitespace-pre bg-transparent px-4 pb-8 pt-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground outline-none selection:bg-accent/40"
-              />
+
+              <div className="relative min-w-0 flex-1 overflow-hidden">
+                <pre
+                  ref={highlightRef}
+                  aria-hidden="true"
+                  style={codeTypographyStyle}
+                  className="pointer-events-none absolute inset-0 m-0 overflow-hidden whitespace-pre px-4 pb-8 pt-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/90"
+                >
+                  {highlightedNodes}
+                  {String.fromCharCode(10)}
+                </pre>
+                <textarea
+                  ref={editorRef}
+                  aria-label={`${mode === "playground" ? "Playground" : challenge.title} ${langMeta.label} editor`}
+                  value={currentCode}
+                  rows={lineCount}
+                  wrap="off"
+                  onChange={(e) => {
+                    handleCodeChange(e.target.value);
+                    syncCursor(e.currentTarget);
+                  }}
+                  onScroll={handleEditorScroll}
+                  onClick={(e) => syncCursor(e.currentTarget)}
+                  onKeyUp={(e) => syncCursor(e.currentTarget)}
+                  onKeyDown={handleEditorKeyDown}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  style={codeTypographyStyle}
+                  className="relative z-10 h-full min-h-[25rem] w-full resize-none overflow-auto whitespace-pre bg-transparent px-4 pb-8 pt-4 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-transparent caret-deep-foreground outline-none selection:bg-accent/40"
+                />
+              </div>
             </div>
           ) : (
             <textarea
@@ -841,122 +893,293 @@ return typeof ${challenge.fnName} === "function" ? ${challenge.fnName} : null;`,
               onChange={(e) =>
                 setNotesById((prev) => ({ ...prev, [challenge.id]: e.target.value }))
               }
-              className="min-h-[24rem] w-full flex-1 resize-none bg-black/25 p-5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/90 outline-none"
+              className="min-h-[25rem] w-full flex-1 resize-none bg-black/30 p-5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.8125rem] leading-[1.65] text-deep-foreground/90 outline-none"
             />
           )}
 
-          {/* Output / Test Runner Panel */}
-          <div className="border-t border-deep-foreground/10 bg-deep p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-deep-foreground/85">
-                <Terminal aria-hidden="true" className="size-4 text-accent" />
-                Test Output
-              </div>
-              {runSummary && !runSummary.compileError && (
-                <div className="flex items-center gap-3 text-[length:0.75rem]">
-                  {runSummary.isSamplePreview ? (
-                    <span className="rounded-full bg-deep-foreground/12 px-2.5 py-0.5 font-medium text-deep-foreground/85">
-                      Sample output ({runSummary.total} cases)
-                    </span>
+          {/* Output Panel (hidden on HTML+CSS since preview lives side-by-side) */}
+          {!showSideHtmlPreview && (
+            <div className="border-t border-deep-foreground/10 bg-deep p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-deep-foreground/85">
+                  {language === "sql" ? (
+                    <Database aria-hidden="true" className="size-4 text-teal-300" />
                   ) : (
-                    <span
-                      className={cn(
-                        "rounded-full px-2.5 py-0.5 font-medium",
-                        runSummary.passed === runSummary.total
-                          ? "bg-emerald-500/20 text-emerald-300"
-                          : "bg-amber-500/20 text-amber-200",
-                      )}
-                    >
-                      {runSummary.passed}/{runSummary.total} passed
-                    </span>
+                    <Terminal aria-hidden="true" className="size-4 text-accent" />
                   )}
-                  {runSummary.durationMs > 0 && (
-                    <span className="text-deep-foreground/50">{runSummary.durationMs} ms</span>
-                  )}
+                  {language === "sql"
+                    ? "Query Result"
+                    : mode === "playground"
+                      ? "Console Output"
+                      : "Test Output"}
                 </div>
+
+                {language === "sql" && sqlResult && !sqlResult.error && (
+                  <div className="flex items-center gap-3 text-[length:0.75rem]">
+                    <span className="rounded-full bg-teal-500/15 px-2.5 py-0.5 font-medium text-teal-300">
+                      {sqlResult.rows.length} {sqlResult.rows.length === 1 ? "row" : "rows"}
+                    </span>
+                    <span className="text-deep-foreground/50">{sqlResult.durationMs} ms</span>
+                  </div>
+                )}
+
+                {language !== "sql" && runSummary && !runSummary.compileError && (
+                  <div className="flex items-center gap-3 text-[length:0.75rem]">
+                    {runSummary.isPlayground ? (
+                      <span className="rounded-full bg-deep-foreground/12 px-2.5 py-0.5 font-medium text-deep-foreground/85">
+                        {runSummary.isSamplePreview ? "Editor mode" : "Ran live"}
+                      </span>
+                    ) : runSummary.isSamplePreview ? (
+                      <span className="rounded-full bg-deep-foreground/12 px-2.5 py-0.5 font-medium text-deep-foreground/85">
+                        Sample output ({runSummary.total} cases)
+                      </span>
+                    ) : (
+                      <span
+                        className={cn(
+                          "rounded-full px-2.5 py-0.5 font-medium",
+                          runSummary.passed === runSummary.total
+                            ? "bg-emerald-500/20 text-emerald-300"
+                            : "bg-amber-500/20 text-amber-200",
+                        )}
+                      >
+                        {runSummary.passed}/{runSummary.total} passed
+                      </span>
+                    )}
+                    {runSummary.durationMs > 0 && (
+                      <span className="text-deep-foreground/50">{runSummary.durationMs} ms</span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* SQL Result Table */}
+              {language === "sql" && (
+                <>
+                  {!sqlResult && (
+                    <p className="mt-3 text-[length:var(--text-small)] text-deep-foreground/50">
+                      Click <span className="text-deep-foreground/85">Run Query</span> to execute against the sample tables (<span className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace]">learners</span>, <span className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace]">problems</span>, <span className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace]">submissions</span>).
+                    </p>
+                  )}
+                  {sqlResult?.error && (
+                    <div className="mt-3 flex items-start gap-2 rounded-[0.75rem] border border-red-400/30 bg-red-500/10 p-3 text-[length:var(--text-small)] text-red-200">
+                      <XCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                      <p className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem]">
+                        {sqlResult.error}
+                      </p>
+                    </div>
+                  )}
+                  {sqlResult && !sqlResult.error && (
+                    <div className="mt-3 overflow-x-auto rounded-[0.75rem] border border-deep-foreground/12 bg-black/25">
+                      <table className="w-full border-collapse text-left font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem]">
+                        <thead>
+                          <tr className="border-b border-deep-foreground/12 bg-deep-foreground/6 text-deep-foreground/75">
+                            {sqlResult.columns.map((col) => (
+                              <th key={col} className="whitespace-nowrap px-3 py-2 font-medium">
+                                {col}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sqlResult.rows.length > 0 ? (
+                            sqlResult.rows.map((row, rIdx) => (
+                              <tr
+                                key={`row-${rIdx}-${String(row[sqlResult.columns[0]] ?? "")}`}
+                                className="border-b border-deep-foreground/8 last:border-b-0 hover:bg-deep-foreground/5"
+                              >
+                                {sqlResult.columns.map((col) => (
+                                  <td
+                                    key={`${rIdx}-${col}`}
+                                    className="whitespace-nowrap px-3 py-2 text-deep-foreground/90"
+                                  >
+                                    {String(row[col] ?? "")}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))
+                          ) : (
+                            <tr>
+                              <td
+                                colSpan={sqlResult.columns.length}
+                                className="px-3 py-4 text-center text-deep-foreground/50"
+                              >
+                                Query returned 0 rows.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  {sqlResult?.note && (
+                    <p className="mt-2 text-[length:0.6875rem] text-deep-foreground/45">
+                      {sqlResult.note}
+                    </p>
+                  )}
+                </>
+              )}
+
+              {/* Non-SQL Output */}
+              {language !== "sql" && (
+                <>
+                  {!runSummary && (
+                    <p className="mt-3 text-[length:var(--text-small)] text-deep-foreground/50">
+                      {langMeta.runtime === "live-js"
+                        ? mode === "playground"
+                          ? "Click Run Code to execute your JavaScript and inspect console.log() output."
+                          : `Click Run Tests to check your solution against all ${challenge.testCases.length} sample cases.`
+                        : `Editing in ${langMeta.label} (${langMeta.versionLabel}). Click ${runButtonLabel} to inspect sample expectations, or Save to download ${activeFileName}.`}
+                    </p>
+                  )}
+
+                  {runSummary?.modeNote && (
+                    <p className="mt-3 rounded-[0.75rem] bg-accent/12 px-3 py-2 text-[length:0.75rem] leading-[1.5] text-deep-foreground/80">
+                      {runSummary.modeNote}
+                    </p>
+                  )}
+
+                  {runSummary?.compileError && (
+                    <div className="mt-3 flex items-start gap-2 rounded-[0.75rem] border border-red-400/30 bg-red-500/10 p-3 text-[length:var(--text-small)] text-red-200">
+                      <XCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                      <p className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem]">
+                        {runSummary.compileError}
+                      </p>
+                    </div>
+                  )}
+
+                  {runSummary && runSummary.results.length > 0 && (
+                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {runSummary.results.map((res) => (
+                        <div
+                          key={res.label}
+                          className={cn(
+                            "min-w-0 rounded-[0.75rem] border p-3 text-[length:0.75rem]",
+                            runSummary.isSamplePreview
+                              ? "border-deep-foreground/15 bg-deep-foreground/5"
+                              : res.passed
+                                ? "border-emerald-500/25 bg-emerald-500/8"
+                                : "border-red-400/30 bg-red-500/10",
+                          )}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium text-deep-foreground">{res.label}</span>
+                            {runSummary.isSamplePreview ? (
+                              <span className="text-[length:0.6875rem] text-deep-foreground/55">
+                                Sample
+                              </span>
+                            ) : res.passed ? (
+                              <CheckCircle2 aria-hidden="true" className="size-3.5 text-emerald-300" />
+                            ) : (
+                              <XCircle aria-hidden="true" className="size-3.5 text-red-300" />
+                            )}
+                          </div>
+                          <p className="mt-1.5 break-all font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/60">
+                            in: {res.inputDisplay}
+                          </p>
+                          <p className="break-all font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/85">
+                            exp: {res.expectedDisplay}
+                          </p>
+                          <p
+                            className={cn(
+                              "break-all font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace]",
+                              runSummary.isSamplePreview
+                                ? "text-deep-foreground/70"
+                                : res.passed
+                                  ? "text-emerald-300"
+                                  : "text-red-200",
+                            )}
+                          >
+                            {runSummary.isSamplePreview ? "sample" : "got"}: {res.actualDisplay}
+                          </p>
+                          {res.error && <p className="mt-1 break-words text-red-200">{res.error}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {runSummary && runSummary.logs.length > 0 && (
+                    <div className="mt-3 rounded-[0.75rem] bg-black/25 p-3 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem] text-deep-foreground/85">
+                      <p className="mb-1 text-deep-foreground/45">Console output</p>
+                      {runSummary.logs.map((line, i) => (
+                        <p key={`${i}-${line}`}>{line}</p>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
             </div>
+          )}
+        </div>
 
-            {!runSummary && (
-              <p className="mt-3 text-[length:var(--text-small)] text-deep-foreground/50">
-                Click <span className="text-deep-foreground/85">Run Tests</span> to check your solution against all {challenge.testCases.length} sample cases. Add <span className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace]">console.log()</span> lines in JavaScript to inspect values.
-              </p>
-            )}
-
-            {runSummary?.modeNote && (
-              <p className="mt-3 rounded-[0.75rem] bg-accent/12 px-3 py-2 text-[length:0.75rem] leading-[1.5] text-deep-foreground/80">
-                {runSummary.modeNote}
-              </p>
-            )}
-
-            {runSummary?.compileError && (
-              <div className="mt-3 flex items-start gap-2 rounded-[0.75rem] border border-red-400/30 bg-red-500/10 p-3 text-[length:var(--text-small)] text-red-200">
-                <XCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                <p className="font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem]">
-                  {runSummary.compileError}
-                </p>
+        {/* Live HTML + CSS Preview Column */}
+        {showSideHtmlPreview && (
+          <div className="flex min-w-0 flex-col bg-black/20">
+            <div className="flex items-center justify-between gap-2 border-b border-deep-foreground/10 px-4 py-2">
+              <div className="flex items-center gap-2 text-[length:var(--text-small)] font-medium text-deep-foreground/85">
+                <Eye aria-hidden="true" className="size-3.5 text-orange-300" />
+                Live Browser Preview
               </div>
-            )}
-
-            {runSummary && runSummary.results.length > 0 && (
-              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {runSummary.results.map((res) => (
-                  <div
-                    key={res.label}
-                    className={cn(
-                      "min-w-0 rounded-[0.75rem] border p-3 text-[length:0.75rem]",
-                      runSummary.isSamplePreview
-                        ? "border-deep-foreground/15 bg-deep-foreground/5"
-                        : res.passed
-                          ? "border-emerald-500/25 bg-emerald-500/8"
-                          : "border-red-400/30 bg-red-500/10",
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-deep-foreground">{res.label}</span>
-                      {runSummary.isSamplePreview ? (
-                        <span className="text-[length:0.6875rem] text-deep-foreground/55">
-                          Sample
-                        </span>
-                      ) : res.passed ? (
-                        <CheckCircle2 aria-hidden="true" className="size-3.5 text-emerald-300" />
-                      ) : (
-                        <XCircle aria-hidden="true" className="size-3.5 text-red-300" />
-                      )}
-                    </div>
-                    <p className="mt-1.5 break-all font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/60">
-                      in: {res.inputDisplay}
-                    </p>
-                    <p className="break-all font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-deep-foreground/85">
-                      exp: {res.expectedDisplay}
-                    </p>
-                    <p
-                      className={cn(
-                        "break-all font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace]",
-                        runSummary.isSamplePreview
-                          ? "text-deep-foreground/70"
-                          : res.passed
-                            ? "text-emerald-300"
-                            : "text-red-200",
-                      )}
-                    >
-                      {runSummary.isSamplePreview ? "sample" : "got"}: {res.actualDisplay}
-                    </p>
-                    {res.error && <p className="mt-1 break-words text-red-200">{res.error}</p>}
-                  </div>
-                ))}
+              <div className="flex items-center gap-1 rounded-[0.625rem] bg-deep-foreground/8 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setPreviewViewport("desktop")}
+                  aria-label="Desktop preview"
+                  className={cn(
+                    "cursor-pointer rounded-[0.5rem] p-1 transition-colors",
+                    previewViewport === "desktop"
+                      ? "bg-accent text-accent-foreground"
+                      : "text-deep-foreground/55 hover:text-deep-foreground",
+                  )}
+                >
+                  <Monitor aria-hidden="true" className="size-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewViewport("mobile")}
+                  aria-label="Mobile preview"
+                  className={cn(
+                    "cursor-pointer rounded-[0.5rem] p-1 transition-colors",
+                    previewViewport === "mobile"
+                      ? "bg-accent text-accent-foreground"
+                      : "text-deep-foreground/55 hover:text-deep-foreground",
+                  )}
+                >
+                  <Smartphone aria-hidden="true" className="size-3.5" />
+                </button>
               </div>
-            )}
-
-            {runSummary && runSummary.logs.length > 0 && (
-              <div className="mt-3 rounded-[0.75rem] bg-black/25 p-3 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.75rem] text-deep-foreground/80">
-                <p className="mb-1 text-deep-foreground/45">Console output</p>
-                {runSummary.logs.map((line, i) => (
-                  <p key={`${i}-${line}`}>{line}</p>
-                ))}
-              </div>
-            )}
+            </div>
+            <div className="flex flex-1 items-stretch justify-center p-4">
+              <iframe
+                key={htmlRefreshKey}
+                title="Live HTML and CSS preview"
+                sandbox=""
+                srcDoc={currentCode}
+                className={cn(
+                  "min-h-[26rem] rounded-[0.875rem] border border-deep-foreground/12 bg-white shadow-inner transition-all duration-300",
+                  previewViewport === "mobile" ? "w-[360px] max-w-full" : "w-full",
+                )}
+              />
+            </div>
           </div>
+        )}
+      </div>
+
+      {/* Bottom IDE Status Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-deep-foreground/10 bg-black/35 px-4 py-1.5 font-[ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace] text-[length:0.6875rem] text-deep-foreground/55 sm:px-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 text-deep-foreground/80">
+            <span className={cn("size-2 rounded-full", langMeta.dotClass)} aria-hidden="true" />
+            {langMeta.label} ({langMeta.versionLabel})
+          </span>
+          <span>{langMeta.runtime !== "editor-only" ? "Live in browser" : "Syntax editor"}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            Ln {cursorPos.line}, Col {cursorPos.col}
+          </span>
+          <span>{lines.length} lines</span>
+          <span>{fontSize}px</span>
+          <span>Spaces: 2</span>
         </div>
       </div>
     </motion.div>
