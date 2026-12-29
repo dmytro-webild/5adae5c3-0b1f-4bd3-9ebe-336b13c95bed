@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import Reveal from "@/components/kit/Reveal";
-import SmartLink from "@/components/kit/SmartLink";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 
 type Plan = {
   name: string;
@@ -37,7 +37,7 @@ export default function CorporatePricing({
   return (
     <section
       aria-label={title}
-      className="relative bg-background py-[var(--section-space)] text-foreground"
+      className="relative bg-transparent py-[var(--section-space)] text-foreground"
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="mx-auto max-w-[44rem] text-center">
@@ -137,17 +137,14 @@ export default function CorporatePricing({
                     ))}
                   </ul>
 
-                  <div data-tone={featured ? "deep" : undefined} className="mt-8">
-                    <SmartLink
+                  <div className="mt-8">
+                    <ButtonExpand
                       href={plan.cta.href}
-                      className={
-                        featured
-                          ? "btn-primary w-full justify-center font-medium"
-                          : "btn-secondary btn-nav w-full justify-center font-medium"
-                      }
-                    >
-                      {plan.cta.text}
-                    </SmartLink>
+                      text={plan.cta.text}
+                      variant={featured ? "deep" : "nav"}
+                      size="md"
+                      className="w-full"
+                    />
                   </div>
                 </div>
               </Reveal>
@@ -171,12 +168,13 @@ export default function CorporatePricing({
               {enterprise.description}
             </p>
           </div>
-          <SmartLink
+          <ButtonExpand
             href={enterprise.cta.href}
-            className="btn-primary shrink-0 justify-center font-medium"
-          >
-            {enterprise.cta.text}
-          </SmartLink>
+            text={enterprise.cta.text}
+            variant="primary"
+            size="md"
+            className="w-full shrink-0 sm:w-auto"
+          />
         </Reveal>
       </div>
     </section>

@@ -162,6 +162,19 @@ const LogoCardTestimonials = ({ items, autoplay = 6, tone = "dark", ariaLabel = 
           const dur = reduce ? 0 : 0.6;
           if (shades[i]) tl!.to(shades[i], { ...shadeOf(d), duration: dur, ease: "power3.out" }, 0);
           tl!.set(el, { zIndex }, 0).to(el, { ...rest, duration: dur, ease: "power3.out" }, 0);
+          if (d === 0 && !reduce) {
+            const parts = [
+              el.querySelector<HTMLElement>("[data-logo]"),
+              el.querySelector<HTMLElement>("[data-quote]"),
+              el.querySelector<HTMLElement>("[data-meta]"),
+            ].filter((node): node is HTMLElement => Boolean(node));
+            tl!.fromTo(
+              parts,
+              { y: 18, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" },
+              0.12,
+            );
+          }
         });
       };
 

@@ -3,7 +3,7 @@ import { Minus, Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
-import SmartLink from "@/components/kit/SmartLink";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 
 type FaqItem = {
   title: string;
@@ -76,12 +76,13 @@ export default function CorporateFaq({ tag, title, items, help }: CorporateFaqPr
                 <p className="mt-2 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
                   {help.description}
                 </p>
-                <SmartLink
+                <ButtonExpand
                   href={help.cta.href}
-                  className="btn-primary mt-5 justify-center font-medium"
-                >
-                  {help.cta.text}
-                </SmartLink>
+                  text={help.cta.text}
+                  variant="primary"
+                  size="md"
+                  className="mt-5"
+                />
               </div>
             </Reveal>
           </div>

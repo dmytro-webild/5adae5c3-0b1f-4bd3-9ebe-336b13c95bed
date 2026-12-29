@@ -30,7 +30,7 @@ export default function CorporateEnvironments({
   return (
     <section
       aria-label={title}
-      className="relative bg-background py-[var(--section-space)] text-foreground"
+      className="relative bg-transparent py-[var(--section-space)] text-foreground"
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
