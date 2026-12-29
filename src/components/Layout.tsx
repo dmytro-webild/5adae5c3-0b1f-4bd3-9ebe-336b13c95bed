@@ -5,6 +5,7 @@ import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark"
 export default function Layout() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  const isCodeSpace = pathname === "/codespace";
 
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="white" data-pattern="glow">
@@ -43,6 +44,7 @@ export default function Layout() {
       <main className="flex-grow" data-button="pill" data-card="white" data-pattern="glow">
         <Outlet />
       </main>
+      {!isCodeSpace && (
       <footer data-webild-section="Footer" data-section="footer" className="no-print">
         <FooterTrayWordmark
           brand="GrowthMind"
@@ -137,6 +139,7 @@ export default function Layout() {
           topText="Back to top"
         />
       </footer>
+      )}
     </div>
   );
 }
