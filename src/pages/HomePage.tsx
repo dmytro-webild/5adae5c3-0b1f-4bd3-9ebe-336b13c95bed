@@ -281,7 +281,7 @@ export default function HomePage() {
               text: "Talk to us",
               href: "#statement-dark-panel-board-1"
             },
-            imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-office-worker-woman-sitting-office-desk-using-laptop-computer-looking-camera-smiling-cheerfully-working-bright-office_141793-21260.jpg",
+            imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-office-worker-woman-sitting-office-desk-using-laptop-computer-looking-camera-smiling-cheerfully-working-bright-office_141793-21260.jpg?_wi=1",
             imageAlt: "Portrait of young office worker woman sitting at office desk using laptop computer looking at camera smiling cheerfully working in bright office"
           }}
         />
@@ -298,7 +298,7 @@ export default function HomePage() {
             text: "Contact Support",
             href: "#"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/code-editor-pc-display-used-build-applications-cozy-bright-living-room_482257-125360.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/code-editor-pc-display-used-build-applications-cozy-bright-living-room_482257-125360.jpg?_wi=1"
           imageAlt="Code editor on PC display used to build applications in cozy bright living room"
         />
       </div>
