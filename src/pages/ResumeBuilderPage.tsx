@@ -169,7 +169,7 @@ export default function ResumeBuilderPage() {
               text: "Launch CodeSpace",
               href: "/codespace",
             },
-            imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-office-worker-woman-sitting-office-desk-using-laptop-computer-looking-camera-smiling-cheerfully-working-bright-office_141793-21260.jpg",
+            imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-office-worker-woman-sitting-office-desk-using-laptop-computer-looking-camera-smiling-cheerfully-working-bright-office_141793-21260.jpg?_wi=2",
             imageAlt: "Support specialist smiling at office desk with laptop",
           }}
         />
@@ -186,7 +186,7 @@ export default function ResumeBuilderPage() {
             text: "Explore CodeSpace",
             href: "/codespace",
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/code-editor-pc-display-used-build-applications-cozy-bright-living-room_482257-125360.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/code-editor-pc-display-used-build-applications-cozy-bright-living-room_482257-125360.jpg?_wi=2"
           imageAlt="Code editor on PC display used to build applications in cozy bright living room"
         />
       </div>
