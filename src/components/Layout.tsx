@@ -4,7 +4,6 @@ import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark"
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
   const isCodeSpace = pathname === "/codespace";
 
   return (
@@ -52,7 +51,7 @@ export default function Layout() {
             text: "Get Started",
             href: "/#pricing"
           }}
-          introDelay={isHome ? 1.9 : 0.1}
+          introDelay={0.05}
         />
       </header>
       <main
