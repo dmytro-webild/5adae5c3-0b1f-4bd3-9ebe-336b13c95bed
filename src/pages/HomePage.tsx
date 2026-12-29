@@ -10,6 +10,8 @@ import DoubleWipeLoader from "@/components/showcase/DoubleWipeLoader";
 import BeamsBackground from "@/components/backgrounds/BeamsBackground";
 import WarpGradientBackground from "@/components/showcase/WarpGradientBackground";
 
+const HERO_PARTICLE_WORDS = ["GrowthMind", "CodeSpace", "Community", "Mentorship"];
+
 export default function HomePage() {
   return (
     <>
@@ -46,6 +48,8 @@ export default function HomePage() {
             className="bg-transparent"
             tag="Elevate Your Career"
             title="Master Your Future with GrowthMind"
+            particleWord="GrowthMind"
+            particleWords={HERO_PARTICLE_WORDS}
             description="Unlock your potential through professional-grade coding workspaces, AI-driven career tools, and a global learning community."
             primaryButton={{
               text: "Get Started",

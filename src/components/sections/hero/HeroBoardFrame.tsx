@@ -5,6 +5,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { MotionMedia } from "@/components/kit/Media";
+import MorphingParticleWords from "@/components/animation/MorphingParticleWords";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -15,6 +16,8 @@ type Kpi = { label: string; value: string; delta?: string; trend?: number[] };
 type HeroBoardFrameProps = {
   tag?: string;
   title: string;
+  particleWord?: string;
+  particleWords?: string[];
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
@@ -74,6 +77,8 @@ const KpiCard = ({ kpi, index, progress, delay }: { kpi: Kpi; index: number; pro
 const HeroBoardFrame = ({
   tag,
   title,
+  particleWord,
+  particleWords,
   description,
   primaryButton,
   secondaryButton,
@@ -93,6 +98,11 @@ const HeroBoardFrame = ({
   const appear = (y: number, delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { ...spring, delay: delay + introDelay } };
 
+  const wordIndex = particleWord ? title.indexOf(particleWord) : -1;
+  const hasParticleWord = Boolean(particleWord && particleWords?.length && wordIndex >= 0);
+  const titleBefore = hasParticleWord ? title.slice(0, wordIndex).trim() : "";
+  const titleAfter = hasParticleWord && particleWord ? title.slice(wordIndex + particleWord.length).trim() : "";
+
   return (
     <section
       ref={sectionRef}
@@ -108,14 +118,50 @@ const HeroBoardFrame = ({
           </motion.div>
         )}
 
-        <MakroTitle
-          tag="h1"
-          text={title}
-          immediate
-          byLine
-          delay={introDelay + 0.12}
-          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[12em] text-[length:var(--text-display)] leading-[1.25] tracking-[var(--heading-tracking)]"
-        />
+        {hasParticleWord && particleWord && particleWords ? (
+          <h1 className="mt-[clamp(1.25rem,2.4vw,2rem)] flex w-full max-w-[12em] flex-col items-center text-balance text-[length:var(--text-display)] leading-[1.25] tracking-[var(--heading-tracking)] text-foreground">
+            {titleBefore && (
+              <MakroTitle
+                tag="span"
+                text={titleBefore}
+                immediate
+                byLine
+                delay={introDelay + 0.12}
+                className="block w-full"
+              />
+            )}
+            <span className="relative -my-[0.12em] block w-full">
+              <span className="sr-only">{particleWord}</span>
+              <MorphingParticleWords
+                words={particleWords}
+                interval={2.8}
+                startDelay={introDelay + 0.35}
+                maxFontRatio={0.66}
+                ariaHidden
+                className="mx-auto aspect-auto h-[1.6em] w-[min(100%,10.5em)] text-current"
+              />
+            </span>
+            {titleAfter && (
+              <MakroTitle
+                tag="span"
+                text={titleAfter}
+                immediate
+                byLine
+                delay={introDelay + 0.24}
+                className="block w-full"
+              />
+            )}
+          </h1>
+        ) : (
+          <MakroTitle
+            tag="h1"
+            text={title}
+            immediate
+            byLine
+            delay={introDelay + 0.12}
+            className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[12em] text-[length:var(--text-display)] leading-[1.25] tracking-[var(--heading-tracking)]"
+          />
+        )}
 
         {description && (
           <motion.p {...appear(48, 0.45)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[30rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">

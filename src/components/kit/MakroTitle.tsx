@@ -10,7 +10,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 type MakroTitleProps = {
   text?: string;
   highlight?: string;
-  tag?: "h1" | "h2" | "h3";
+  tag?: "h1" | "h2" | "h3" | "span";
   className?: string;
   markClassName?: string;
   delay?: number;
@@ -23,7 +23,7 @@ const SWEEP =
   "linear-gradient(90deg, currentColor 0%, currentColor 34%, color-mix(in oklch, var(--accent) 72%, currentColor) 44%, color-mix(in oklch, var(--accent) 72%, currentColor) 52%, color-mix(in srgb, currentColor 24%, transparent) 64%, color-mix(in srgb, currentColor 24%, transparent) 100%)";
 
 const MakroTitle = ({ text = "Design that ships", highlight, tag = "h2", className, markClassName, delay = 0, immediate = false, byLine = false }: MakroTitleProps) => {
-  const ref = useRef<HTMLHeadingElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
   const [mounted, setMounted] = useState(false);
@@ -60,22 +60,25 @@ const MakroTitle = ({ text = "Design that ships", highlight, tag = "h2", classNa
   const rise = (i: number) => (byLine ? delay + (lines[i] ?? 0) * 0.14 + i * 0.015 : delay + i * step);
   const sweepStep = Math.min(0.09, 0.9 / Math.max(1, units.length));
   const Tag = tag;
+  const setRef = (node: HTMLElement | null) => {
+    ref.current = node;
+  };
 
   return (
-    <Tag ref={ref} className={cn("text-balance [overflow-wrap:anywhere]", className)}>
+    <Tag ref={setRef} className={cn("text-balance [overflow-wrap:anywhere]", className)}>
       {segments.map((segment, s) => {
         const offset = segments.slice(0, s).reduce((n, g) => n + g.units.length, 0);
         if (!segment.units.length) return null;
         return (
-      <div key={s} className="inline">
-      <div className="sr-only">{segment.value.trim()}</div>
+      <span key={s} className="inline">
+      <span className="sr-only">{segment.value.trim()}</span>
       {segment.units.map((unit, k) => {
         const i = offset + k;
         return (
-        <div key={i} aria-hidden="true" className="inline">
+        <span key={i} aria-hidden="true" className="inline">
           {i > 0 && " "}
-          <div className="inline-block max-w-full overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-            <div
+          <span className="inline-block max-w-full overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+            <span
               className={cn(
                 "inline-block max-w-full",
                 !unit.mark && "pb-[0.12em] -mb-[0.12em]",
@@ -107,12 +110,12 @@ const MakroTitle = ({ text = "Design that ships", highlight, tag = "h2", classNa
               }
             >
               {unit.word}
-            </div>
-          </div>
-        </div>
+            </span>
+          </span>
+        </span>
         );
       })}
-      </div>
+      </span>
         );
       })}
     </Tag>
