@@ -113,8 +113,8 @@ export default function ResumeBuilderPage() {
               date: "Interactive Tool",
               description: "Paste any job description to compare required skills against your resume and add missing terms in one click.",
               href: "#resume-studio",
-              imageSrc: "photo://person reviewing career documents and laptop analytics at desk",
-              imageAlt: "Person reviewing career documents and laptop analytics at a desk",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-person-working-alternative-energy_23-2149311503.jpg",
+              imageAlt: "Close up on person working on alternative energy",
             },
             {
               title: "Live Readiness Checklist",
@@ -122,8 +122,8 @@ export default function ResumeBuilderPage() {
               date: "Real-Time",
               description: "Spot missing contact details, short summaries, or unquantified bullet points before exporting your PDF.",
               href: "#resume-studio",
-              imageSrc: "photo://minimal desk setup with printed checklist notebook and pen",
-              imageAlt: "Minimal desk setup with printed checklist notebook and pen",
+              imageSrc: "https://img.b2bpic.net/free-photo/spiral-notepad-pen-paper-clip-alarm-clock-eyeglasses-laptop-with-lily-valley-bouquet-blue-business-desk_23-2148178671.jpg",
+              imageAlt: "Spiral notepad,pen,paper clip,alarm clock,eyeglasses on laptop with lily of the valley bouquet on blue business desk",
             },
             {
               title: "Practice Coding Rounds",
@@ -131,8 +131,8 @@ export default function ResumeBuilderPage() {
               date: "Next Step",
               description: "Once your resume is ready, jump straight into interactive coding exercises tailored for technical screens.",
               href: "/codespace",
-              imageSrc: "photo://software engineer practicing interview code on modern laptop",
-              imageAlt: "Software engineer practicing interview code on a modern laptop",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-freelancing-developer-home-office-doing-coding-computer_482257-83067.jpg",
+              imageAlt: "Smiling freelancing developer in home office doing coding on computer",
             },
           ]}
         />
