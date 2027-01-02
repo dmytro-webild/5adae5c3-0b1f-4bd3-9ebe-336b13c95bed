@@ -1,12 +1,12 @@
 import { FileText } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 import MakroTitle from "@/components/kit/MakroTitle";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ResumeBuilderStudio from "@/components/resume/ResumeBuilderStudio";
 import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import StatementDarkPanelBoard from "@/components/sections/statement/StatementDarkPanelBoard";
-import SmartLink from "@/components/kit/SmartLink";
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 
@@ -69,12 +69,20 @@ export default function ResumeBuilderPage() {
                 transition={{ ...spring, delay: 0.35 }}
                 className="mt-[clamp(1.5rem,2.8vw,2.25rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1rem]"
               >
-                <a href="#resume-studio" className="btn-primary btn-lg">
-                  Start Editing
-                </a>
-                <SmartLink href="/codespace" className="btn-secondary btn-lg bg-card">
-                  Open CodeSpace
-                </SmartLink>
+                <ButtonExpand
+                  text="Start Editing"
+                  href="#resume-studio"
+                  variant="primary"
+                  size="lg"
+                  className="sm:min-w-[12.5rem]"
+                />
+                <ButtonExpand
+                  text="Open CodeSpace"
+                  href="/codespace"
+                  variant="secondary"
+                  size="lg"
+                  className="sm:min-w-[13.5rem]"
+                />
               </motion.div>
             </div>
 

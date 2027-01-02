@@ -54,12 +54,19 @@ export default function CorporateTestimonials({
       <div className="relative mx-auto w-[var(--container)] overflow-hidden rounded-[var(--radius-card)] bg-deep px-[clamp(1.5rem,4vw,4rem)] py-[clamp(3.25rem,6vw,5rem)] text-deep-foreground shadow-[0_1.75rem_4rem_-2rem_color-mix(in_srgb,var(--deep)_50%,transparent)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -top-28 size-[28rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_24%,transparent),transparent)]"
+          className="pointer-events-none absolute -right-28 -top-28 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_34%,transparent),transparent)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 -bottom-28 size-[28rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent-violet)_30%,transparent),transparent)]"
         />
 
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[38rem]">
-            <Reveal as="p" className="text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-accent">
+            <Reveal
+              as="p"
+              className="inline-flex rounded-full border border-cyan-300/25 bg-cyan-400/12 px-3.5 py-1 text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-cyan-200"
+            >
               {tag}
             </Reveal>
             <Reveal
