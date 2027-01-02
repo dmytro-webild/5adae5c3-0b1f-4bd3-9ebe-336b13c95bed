@@ -182,22 +182,22 @@
     --b-h: 2.25rem;
     --b-in: 0.125rem;
     --b-chip: 2rem;
-    --b-r: 0.75rem;
-    --b-cr: 0.625rem;
+    --b-r: 0.5rem;
+    --b-cr: 0.375rem;
     --b-arrow: 1rem;
     --b-gap: 0.75rem;
-    --b-end: 1.375rem;
+    --b-end: 1.125rem;
     font-size: 0.875rem;
   }
 
   .btn-lg {
-    --b-h: 4rem;
-    --b-chip: 3.5rem;
-    --b-r: 1.25rem;
-    --b-cr: 1rem;
-    --b-arrow: 1.5rem;
-    --b-end: 1.75rem;
-    font-size: var(--text-body-lg);
+    --b-h: 3rem;
+    --b-chip: 2.5rem;
+    --b-r: 0.625rem;
+    --b-cr: 0.5rem;
+    --b-arrow: 1.125rem;
+    --b-end: 1.5rem;
+    font-size: var(--text-body);
   }
 
   .btn-primary::before,
@@ -374,31 +374,58 @@
 
   [data-button="pill"] .btn-primary,
   [data-button="pill"] .btn-secondary {
-    padding: 0.25rem 1.5rem;
-    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.625rem;
+    font-weight: 500;
+  }
+
+  [data-button="pill"] .btn-sm {
+    padding: 0.375rem 1rem;
+    border-radius: 0.5rem;
+  }
+
+  [data-button="pill"] .btn-lg {
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.625rem;
+  }
+
+  [data-button="pill"] .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  [data-button="pill"] .btn-primary:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
   [data-button="pill"] .btn-secondary {
+    background: var(--muted);
+    color: var(--foreground);
     border: 1px solid var(--border);
   }
 
-  [data-button="pill"] .btn-primary::before,
-  [data-button="pill"] .btn-secondary::before {
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    border-radius: inherit;
+  [data-button="pill"] .btn-secondary:hover {
+    background: var(--card);
+    border-color: color-mix(in srgb, var(--foreground) 18%, var(--border));
+    color: var(--foreground);
   }
 
+  [data-tone="deep"] .btn-primary {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  [data-tone="deep"] .btn-primary:hover {
+    background: var(--deep-foreground);
+    color: var(--deep);
+  }
+
+  [data-button="pill"] .btn-primary::before,
+  [data-button="pill"] .btn-secondary::before,
   [data-button="pill"] .btn-primary::after,
   [data-button="pill"] .btn-secondary::after {
     display: none;
-  }
-
-  [data-button="pill"] .btn-primary:hover::before,
-  [data-button="pill"] .btn-secondary:hover::before {
-    width: 100%;
   }
 
   .kit-card {

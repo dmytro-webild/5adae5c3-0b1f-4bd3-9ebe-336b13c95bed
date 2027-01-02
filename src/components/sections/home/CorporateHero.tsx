@@ -1,4 +1,4 @@
-import { CheckCircle2, Code2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Media from "@/components/kit/Media";
 import SmartLink from "@/components/kit/SmartLink";
@@ -41,167 +41,113 @@ export default function CorporateHero({
 }: CorporateHeroProps) {
   const reduce = useReducedMotion();
 
-  const enter = (delay: number, y = 18) =>
+  const enter = (delay: number, y = 14) =>
     reduce
       ? {}
       : {
           initial: { opacity: 0, y },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay, ease: EASE },
+          transition: { duration: 0.55, delay, ease: EASE },
         };
 
   return (
     <section
       aria-label="Hero"
-      className="relative overflow-hidden border-b border-border bg-background pt-[clamp(6.5rem,9vw,8.75rem)] text-foreground"
+      className="relative border-b border-border bg-background pt-[clamp(6.75rem,9.5vw,8.5rem)] text-foreground"
     >
-      {/* Subtle architectural grid backdrop fading cleanly to background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--border)_55%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--border)_55%,transparent)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,black_30%,transparent_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] size-[34rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)]"
-      />
+      <div className="mx-auto w-[var(--container)]">
+        {/* Clean centered editorial header */}
+        <div className="mx-auto flex max-w-[48rem] flex-col items-center text-center">
+          <motion.p
+            {...enter(0, 10)}
+            className="text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-accent"
+          >
+            {tag}
+          </motion.p>
 
-      <div className="relative mx-auto w-[var(--container)] pb-[clamp(3.25rem,6vw,5rem)]">
-        <div className="grid grid-cols-1 items-center gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
-          <div className="flex flex-col items-start text-left">
-            <motion.div
-              {...enter(0, 12)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3.5 py-1.5 shadow-xs"
-            >
-              <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
-              <span className="text-[length:var(--text-small)] font-medium leading-none tracking-[0.01em] text-foreground">
-                {tag}
-              </span>
-            </motion.div>
+          <motion.h1
+            {...enter(0.06, 14)}
+            className="mt-4 text-balance font-[family-name:var(--font-heading)] text-[clamp(2.35rem,4.4vw,4rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-foreground"
+          >
+            {title}
+          </motion.h1>
 
-            <motion.h1
-              {...enter(0.08, 20)}
-              className="mt-6 max-w-[14ch] text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-display)] font-semibold leading-[1.06] tracking-[-0.04em] text-foreground"
-            >
-              {title}
-            </motion.h1>
-
-            <motion.p
-              {...enter(0.16, 18)}
-              className="mt-6 max-w-[34rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground"
-            >
-              {description}
-            </motion.p>
-
-            <motion.div
-              {...enter(0.24, 16)}
-              className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
-            >
-              <SmartLink
-                href={primaryButton.href}
-                className="btn-primary btn-lg w-full justify-center font-medium sm:w-auto"
-              >
-                {primaryButton.text}
-              </SmartLink>
-              <SmartLink
-                href={secondaryButton.href}
-                className="btn-secondary btn-lg w-full justify-center bg-card font-medium sm:w-auto"
-              >
-                {secondaryButton.text}
-              </SmartLink>
-            </motion.div>
-
-            <motion.ul
-              {...enter(0.32, 12)}
-              className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6"
-            >
-              {highlights.map((item) => (
-                <li
-                  key={item}
-                  className="inline-flex items-center gap-2 text-[length:var(--text-small)] font-medium text-muted-foreground"
-                >
-                  <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={2} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </motion.ul>
-          </div>
+          <motion.p
+            {...enter(0.12, 12)}
+            className="mt-5 max-w-[36rem] text-pretty text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.6] text-muted-foreground"
+          >
+            {description}
+          </motion.p>
 
           <motion.div
-            {...enter(0.18, 24)}
-            className="relative"
+            {...enter(0.18, 12)}
+            className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
           >
-            <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-muted p-2.5 shadow-[0_1.5rem_3.5rem_-1.75rem_color-mix(in_srgb,var(--deep)_26%,transparent)]">
-              <div className="flex items-center justify-between gap-3 rounded-t-[calc(var(--radius-image)*0.85)] border-b border-border bg-background/80 px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <Code2 aria-hidden="true" className="size-4 text-accent" strokeWidth={1.75} />
-                  <span className="text-[length:var(--text-small)] font-medium text-foreground">
-                    GrowthMind Workspace
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-0.5 text-[0.75rem] font-medium text-foreground">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-                  2026 Edition
-                </span>
-              </div>
-
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-b-[calc(var(--radius-image)*0.85)] bg-deep">
-                <Media
-                  src={imageSrc}
-                  alt={imageAlt}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  className="size-full object-cover"
-                />
-              </div>
-
-              <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="flex items-center gap-3 rounded-[calc(var(--radius-image)*0.85)] border border-border bg-background px-4 py-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                    <Sparkles aria-hidden="true" className="size-4" strokeWidth={1.85} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-[length:var(--text-small)] font-semibold text-foreground">
-                      Career Tools
-                    </p>
-                    <p className="truncate text-[0.75rem] text-muted-foreground">
-                      Resume check & interview prep
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 rounded-[calc(var(--radius-image)*0.85)] border border-border bg-background px-4 py-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-foreground">
-                    <ShieldCheck aria-hidden="true" className="size-4" strokeWidth={1.85} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-[length:var(--text-small)] font-semibold text-foreground">
-                      Structured Practice
-                    </p>
-                    <p className="truncate text-[0.75rem] text-muted-foreground">
-                      Guided daily study paths
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <SmartLink
+              href={primaryButton.href}
+              className="btn-primary btn-lg w-full justify-center gap-2 sm:w-auto"
+            >
+              <span>{primaryButton.text}</span>
+              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2} />
+            </SmartLink>
+            <SmartLink
+              href={secondaryButton.href}
+              className="btn-secondary btn-lg w-full justify-center sm:w-auto"
+            >
+              {secondaryButton.text}
+            </SmartLink>
           </motion.div>
+
+          <motion.ul
+            {...enter(0.24, 10)}
+            className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5"
+          >
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="inline-flex items-center gap-2 text-[length:var(--text-small)] font-medium text-muted-foreground"
+              >
+                <Check aria-hidden="true" className="size-4 shrink-0 text-accent" strokeWidth={2.25} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </motion.ul>
         </div>
+
+        {/* Clean full-width framed image — no fake window chrome or truncated sub-cards */}
+        <motion.div
+          {...enter(0.28, 18)}
+          className="mx-auto mt-[clamp(2.5rem,4.5vw,3.5rem)] max-w-[66rem]"
+        >
+          <div className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-muted shadow-[0_1.75rem_4rem_-2.25rem_color-mix(in_srgb,var(--deep)_22%,transparent)]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-deep sm:aspect-[21/10]">
+              <Media
+                src={imageSrc}
+                alt={imageAlt}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="size-full object-cover"
+              />
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Executive metrics bar */}
-      <div className="relative border-t border-border bg-muted/90">
+      {/* Executive metrics strip */}
+      <div className="mt-[clamp(2.5rem,4.5vw,3.5rem)] border-t border-border bg-muted">
         <div className="mx-auto grid w-[var(--container)] grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {metrics.map((metric) => (
             <div
               key={metric.label}
-              className="flex flex-col gap-1 px-0 py-6 sm:px-8 sm:first:pl-0 sm:last:pr-0 lg:py-7"
+              className="flex flex-col items-start gap-1 py-6 sm:items-center sm:px-8 sm:text-center lg:py-7"
             >
               <div className="flex items-baseline gap-2.5">
-                <p className="font-[family-name:var(--font-heading)] text-[clamp(1.75rem,2.4vw,2.25rem)] font-semibold leading-none tracking-[-0.03em] text-foreground">
+                <p className="font-[family-name:var(--font-heading)] text-[clamp(1.625rem,2.3vw,2.125rem)] font-semibold leading-none tracking-[-0.03em] text-foreground">
                   {metric.value}
                 </p>
                 {metric.delta && (
-                  <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[0.75rem] font-semibold text-accent">
+                  <span className="rounded-md bg-accent/10 px-2 py-0.5 text-[0.75rem] font-semibold text-accent">
                     {metric.delta}
                   </span>
                 )}
