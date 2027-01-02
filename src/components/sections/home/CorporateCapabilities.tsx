@@ -3,7 +3,7 @@ import { Briefcase, Code2, Sparkles, Target, type LucideIcon } from "lucide-reac
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
-import ButtonExpand from "@/components/buttons/ButtonExpand";
+import SmartLink from "@/components/kit/SmartLink";
 
 export type CapabilityIcon = "code-2" | "target" | "briefcase" | "sparkles";
 
@@ -166,13 +166,12 @@ export default function CorporateCapabilities({
                     <p className="text-[length:var(--text-small)] font-medium text-foreground">
                       {active.note}
                     </p>
-                    <ButtonExpand
+                    <SmartLink
                       href={active.href}
-                      text={active.ctaLabel}
-                      variant="primary"
-                      size="md"
-                      className="shrink-0"
-                    />
+                      className="btn-primary shrink-0 justify-center font-medium"
+                    >
+                      {active.ctaLabel}
+                    </SmartLink>
                   </div>
                 </div>
               </motion.div>
