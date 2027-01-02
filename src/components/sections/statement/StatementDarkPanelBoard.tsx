@@ -3,9 +3,9 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { useImageReady } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 import MakroTitle from "@/components/kit/MakroTitle";
 import Media, { MotionMedia } from "@/components/kit/Media";
-import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -67,13 +67,21 @@ const StatementDarkPanelBoard = ({ title, primaryCta, secondaryCta, imageSrc, im
             transition={{ ...SPRING, delay: 0.1 }}
             className="mt-[clamp(2rem,4vw,3rem)] flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center"
           >
-            <SmartLink href={primaryCta.href} className="btn-primary btn-lime btn-lg sm:min-w-[12rem]">
-              {primaryCta.text}
-            </SmartLink>
+            <ButtonExpand
+              text={primaryCta.text}
+              href={primaryCta.href}
+              variant="deep"
+              size="lg"
+              className="sm:min-w-[13rem]"
+            />
             {secondaryCta && (
-              <SmartLink href={secondaryCta.href} className="btn-secondary btn-lg sm:min-w-[12rem]">
-                {secondaryCta.text}
-              </SmartLink>
+              <ButtonExpand
+                text={secondaryCta.text}
+                href={secondaryCta.href}
+                variant="glass"
+                size="lg"
+                className="sm:min-w-[13rem]"
+              />
             )}
           </motion.div>
         </div>

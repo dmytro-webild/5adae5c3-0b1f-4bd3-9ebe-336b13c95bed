@@ -3,9 +3,9 @@ import { Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 import MakroTitle from "@/components/kit/MakroTitle";
 import Media from "@/components/kit/Media";
-import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -145,9 +145,13 @@ const FaqTrayAccordion = ({ tag, title, highlight, items, help, ariaLabel, class
                   {help.title}
                 </h3>
                 {help.description && <p className="mt-3 text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{help.description}</p>}
-                <SmartLink href={help.cta.href} className="btn-primary mt-6">
-                  {help.cta.text}
-                </SmartLink>
+                <ButtonExpand
+                  text={help.cta.text}
+                  href={help.cta.href}
+                  variant="primary"
+                  size="md"
+                  className="mt-6"
+                />
               </div>
             </motion.div>
           )}

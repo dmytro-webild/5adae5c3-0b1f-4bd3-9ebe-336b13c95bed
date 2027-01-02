@@ -1,6 +1,8 @@
 import CorporateHero from "@/components/sections/home/CorporateHero";
 import CorporateEnvironments from "@/components/sections/home/CorporateEnvironments";
 import CorporateCapabilities from "@/components/sections/home/CorporateCapabilities";
+import CorporateTracks from "@/components/sections/home/CorporateTracks";
+import CorporateModules from "@/components/sections/home/CorporateModules";
 import CorporateWorkflow from "@/components/sections/home/CorporateWorkflow";
 import CorporateTestimonials from "@/components/sections/home/CorporateTestimonials";
 import CorporatePricing from "@/components/sections/home/CorporatePricing";
@@ -138,6 +140,184 @@ export default function HomePage() {
               ctaLabel: "Explore Plans",
               imageSrc: "https://img.b2bpic.net/free-photo/woman-sending-email-her-tablet_1157-434.jpg",
               imageAlt: "Learner organizing daily study tasks on a tablet",
+            },
+          ]}
+        />
+      </div>
+
+      <div id="tracks" data-webild-section="CorporateTracks" data-section="tracks">
+        <CorporateTracks
+          tag="Learning Tracks"
+          title="Structured tracks for every technical and career goal"
+          description="Filter by coding fundamentals or placement prep to explore focused topic sets you can practice directly inside GrowthMind."
+          items={[
+            {
+              category: "coding",
+              icon: "code-2",
+              tone: "blue",
+              tag: "Core CS",
+              title: "Data Structures & Algorithms",
+              description: "Build problem-solving speed with graded exercises covering arrays, recursion, trees, graphs, and dynamic programming.",
+              topics: ["Arrays", "Trees", "Graphs", "DP"],
+              level: "Beginner to Advanced",
+              href: "/codespace",
+              ctaLabel: "Practice DSA",
+            },
+            {
+              category: "coding",
+              icon: "blocks",
+              tone: "indigo",
+              tag: "Architecture",
+              title: "System Design & Scalability",
+              description: "Understand how modern web services handle traffic, caching, data partitioning, and API reliability in interview rounds.",
+              topics: ["Caching", "Load Balancing", "APIs", "Queues"],
+              level: "Intermediate to Senior",
+              href: "/codespace",
+              ctaLabel: "Explore Track",
+            },
+            {
+              category: "coding",
+              icon: "globe",
+              tone: "teal",
+              tag: "Projects",
+              title: "Web & Full-Stack Practice",
+              description: "Build and test responsive web layouts, interactive scripts, and structured exercise files right inside your browser IDE.",
+              topics: ["HTML", "CSS", "JavaScript", "Frontend"],
+              level: "All Skill Levels",
+              href: "/codespace",
+              ctaLabel: "Open IDE",
+            },
+            {
+              category: "coding",
+              icon: "database",
+              tone: "emerald",
+              tag: "Data",
+              title: "SQL & Database Queries",
+              description: "Sharpen analytical querying with real-time SQL practice across joins, aggregations, window functions, and schema design.",
+              topics: ["Joins", "Aggregations", "Indexing", "Schemas"],
+              level: "Beginner to Intermediate",
+              href: "/codespace",
+              ctaLabel: "Run Queries",
+            },
+            {
+              category: "career",
+              icon: "calculator",
+              tone: "amber",
+              tag: "Exams",
+              title: "Quantitative Aptitude",
+              description: "Prepare for campus placements and screening tests with structured math, probability, and logical reasoning drills.",
+              topics: ["Probability", "Logic", "Numbers", "Speed Drills"],
+              level: "Placement Ready",
+              href: "#pricing",
+              ctaLabel: "View Plans",
+            },
+            {
+              category: "career",
+              icon: "speech",
+              tone: "rose",
+              tag: "Communication",
+              title: "Technical English & Speech",
+              description: "Practice explaining solutions clearly with vocabulary exercises, interactive speaking prompts, and structured feedback.",
+              topics: ["Speaking", "Vocabulary", "Clarity", "Mock Answers"],
+              level: "All Skill Levels",
+              href: "#pricing",
+              ctaLabel: "Explore Coaching",
+            },
+          ]}
+        />
+      </div>
+
+      <div id="modules" data-webild-section="CorporateModules" data-section="modules">
+        <CorporateModules
+          tag="Complete Toolkit"
+          title="Everything inside your GrowthMind workspace"
+          description="Every study tool connects together so your coding practice, daily schedule, resume edits, and job tracking stay in one place."
+          items={[
+            {
+              icon: "code-2",
+              tone: "dark",
+              featured: true,
+              eyebrow: "Interactive IDE",
+              title: "CodeSpace Browser Workbench",
+              description: "Jump straight into coding without local setup. Switch languages, organize project files, highlight syntax clearly, and test solutions immediately.",
+              points: [
+                "Multi-language syntax highlighting",
+                "Built-in SQL query playground",
+                "Structured exercise file trees",
+                "Fast browser-based execution",
+              ],
+              href: "/codespace",
+              ctaLabel: "Launch CodeSpace",
+            },
+            {
+              icon: "file-text",
+              tone: "blue",
+              eyebrow: "Career Suite",
+              title: "Resume Builder & Checker",
+              description: "Format clean recruiter-ready resumes, match keywords against job descriptions, and export straight to PDF.",
+              points: [
+                "Live layout switcher",
+                "Job description keyword match",
+                "Readiness checklist prompts",
+              ],
+              href: "/resume-builder",
+              ctaLabel: "Build Resume",
+            },
+            {
+              icon: "target",
+              tone: "teal",
+              eyebrow: "Practice Bank",
+              title: "50,000+ Practice Questions",
+              description: "Drill algorithms, SQL, system design, and aptitude sets with structured explanations.",
+              points: [
+                "Topic-wise problem collections",
+                "Instant solution walkthroughs",
+                "Progress tracking by track",
+              ],
+              href: "/codespace",
+              ctaLabel: "Start Solving",
+            },
+            {
+              icon: "compass",
+              tone: "indigo",
+              eyebrow: "Interview Ready",
+              title: "Company Interview Prep",
+              description: "Focus your preparation on the core technical rounds and role patterns that hiring teams evaluate.",
+              points: [
+                "Coding & SQL round prep",
+                "System design frameworks",
+                "Structured revision notes",
+              ],
+              href: "#pricing",
+              ctaLabel: "See Pro Plan",
+            },
+            {
+              icon: "calendar",
+              tone: "amber",
+              eyebrow: "Daily Rhythm",
+              title: "Study Planner & Progress",
+              description: "Stay consistent with daily study schedules designed to turn weekly practice into lasting mastery.",
+              points: [
+                "Balanced weekly study blocks",
+                "Topic completion tracking",
+                "Peer community discussions",
+              ],
+              href: "#pricing",
+              ctaLabel: "Start Free",
+            },
+            {
+              icon: "radar",
+              tone: "rose",
+              eyebrow: "Job Signals",
+              title: "Hiring Radar & Advisor",
+              description: "Track active openings alongside priority guidance and English coaching in the Mentorship tier.",
+              points: [
+                "Priority hiring radar access",
+                "1-on-1 expert tutoring",
+                "Dedicated career advisor",
+              ],
+              href: "#pricing",
+              ctaLabel: "Join Mentorship",
             },
           ]}
         />
@@ -344,6 +524,18 @@ export default function HomePage() {
             {
               title: "How does the English Tutor feature work?",
               description: "It offers interactive speech practice, vocabulary exercises, and instant feedback to improve professional communication.",
+            },
+            {
+              title: "What topics are covered in the learning tracks?",
+              description: "Tracks cover data structures and algorithms, system design, web development, SQL databases, quantitative aptitude, and technical English speaking.",
+            },
+            {
+              title: "Does the Study Planner work on the free tier?",
+              description: "Yes, the Starter plan includes the standard study planner alongside community forum access, 500+ practice questions, and the basic CodeSpace environment.",
+            },
+            {
+              title: "Can I export my resume as a PDF?",
+              description: "Yes, the Resume Builder includes a Print / PDF export flow so you can switch layouts, match job keywords, and save a clean formatted sheet.",
             },
           ]}
           help={{

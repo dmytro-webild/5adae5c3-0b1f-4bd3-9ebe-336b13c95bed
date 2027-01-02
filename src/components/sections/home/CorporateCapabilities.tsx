@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Briefcase, Code2, Sparkles, Target, type LucideIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
-import SmartLink from "@/components/kit/SmartLink";
 
 export type CapabilityIcon = "code-2" | "target" | "briefcase" | "sparkles";
 
@@ -33,6 +33,33 @@ const ICON_MAP: Record<CapabilityIcon, LucideIcon> = {
   sparkles: Sparkles,
 };
 
+const CAP_STYLES: { badge: string; iconActive: string; borderActive: string; tagText: string }[] = [
+  {
+    badge: "bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-[var(--accent)]",
+    iconActive: "border-[var(--accent)] bg-[var(--accent)] text-white",
+    borderActive: "border-[color-mix(in_srgb,var(--accent)_55%,transparent)]",
+    tagText: "text-[var(--accent)]",
+  },
+  {
+    badge: "bg-[color-mix(in_srgb,var(--accent-indigo)_12%,transparent)] text-[var(--accent-indigo)]",
+    iconActive: "border-[var(--accent-indigo)] bg-[var(--accent-indigo)] text-white",
+    borderActive: "border-[color-mix(in_srgb,var(--accent-indigo)_55%,transparent)]",
+    tagText: "text-[var(--accent-indigo)]",
+  },
+  {
+    badge: "bg-[color-mix(in_srgb,var(--accent-teal)_12%,transparent)] text-[var(--accent-teal)]",
+    iconActive: "border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white",
+    borderActive: "border-[color-mix(in_srgb,var(--accent-teal)_55%,transparent)]",
+    tagText: "text-[var(--accent-teal)]",
+  },
+  {
+    badge: "bg-[color-mix(in_srgb,var(--accent-violet)_12%,transparent)] text-[var(--accent-violet)]",
+    iconActive: "border-[var(--accent-violet)] bg-[var(--accent-violet)] text-white",
+    borderActive: "border-[color-mix(in_srgb,var(--accent-violet)_55%,transparent)]",
+    tagText: "text-[var(--accent-violet)]",
+  },
+];
+
 export default function CorporateCapabilities({
   tag,
   title,
@@ -45,21 +72,25 @@ export default function CorporateCapabilities({
 
   if (!active) return null;
   const ActiveIcon = ICON_MAP[active.icon];
+  const activeStyle = CAP_STYLES[activeIndex % CAP_STYLES.length];
 
   return (
     <section
       aria-label={title}
-      className="relative border-y border-border bg-card/45 py-[var(--section-space)] text-foreground"
+      className="relative border-y border-border bg-[linear-gradient(180deg,color-mix(in_srgb,var(--card)_55%,var(--background)),var(--background))] py-[var(--section-space)] text-foreground"
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="mx-auto max-w-[44rem] text-center">
-          <Reveal as="p" className="text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-accent">
+          <Reveal
+            as="p"
+            className="inline-flex rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-3.5 py-1 text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]"
+          >
             {tag}
           </Reveal>
           <Reveal
             as="h2"
             delay={0.05}
-            className="mt-3 text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground"
+            className="mt-4 text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground"
           >
             {title}
           </Reveal>
@@ -78,6 +109,7 @@ export default function CorporateCapabilities({
             {items.map((item, index) => {
               const Icon = ICON_MAP[item.icon];
               const isSelected = index === activeIndex;
+              const style = CAP_STYLES[index % CAP_STYLES.length];
               return (
                 <button
                   key={item.title}
@@ -87,14 +119,14 @@ export default function CorporateCapabilities({
                   onClick={() => setActiveIndex(index)}
                   className={`group flex w-full cursor-pointer items-start gap-4 rounded-[var(--radius-image)] border p-5 text-left transition-all duration-300 ${
                     isSelected
-                      ? "border-accent/50 bg-muted shadow-[0_1rem_2rem_-1.5rem_color-mix(in_srgb,var(--deep)_22%,transparent)]"
-                      : "border-border bg-muted/55 hover:border-foreground/20 hover:bg-muted"
+                      ? `${style.borderActive} bg-muted shadow-[0_1rem_2rem_-1.5rem_color-mix(in_srgb,var(--deep)_22%,transparent)]`
+                      : "border-border bg-muted/65 hover:border-foreground/20 hover:bg-muted"
                   }`}
                 >
                   <div
-                    className={`mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg border transition-colors duration-300 ${
+                    className={`mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 ${
                       isSelected
-                        ? "border-accent bg-accent text-accent-foreground"
+                        ? style.iconActive
                         : "border-border bg-background text-muted-foreground group-hover:text-foreground"
                     }`}
                   >
@@ -104,7 +136,7 @@ export default function CorporateCapabilities({
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-[0.75rem] font-semibold uppercase tracking-[0.06em] ${
-                          isSelected ? "text-accent" : "text-muted-foreground"
+                          isSelected ? style.tagText : "text-muted-foreground"
                         }`}
                       >
                         {item.tag}
@@ -112,7 +144,7 @@ export default function CorporateCapabilities({
                       <span
                         aria-hidden="true"
                         className={`text-[0.75rem] font-medium tabular-nums ${
-                          isSelected ? "text-accent" : "text-muted-foreground/70"
+                          isSelected ? style.tagText : "text-muted-foreground/70"
                         }`}
                       >
                         0{index + 1}
@@ -152,7 +184,7 @@ export default function CorporateCapabilities({
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <div className="inline-flex w-fit items-center gap-2 rounded-md bg-accent/10 px-3 py-1 text-[0.75rem] font-semibold text-accent">
+                  <div className={`inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-[0.75rem] font-semibold ${activeStyle.badge}`}>
                     <ActiveIcon aria-hidden="true" className="size-3.5" strokeWidth={2} />
                     <span>{active.tag}</span>
                   </div>
@@ -166,12 +198,13 @@ export default function CorporateCapabilities({
                     <p className="text-[length:var(--text-small)] font-medium text-foreground">
                       {active.note}
                     </p>
-                    <SmartLink
+                    <ButtonExpand
+                      text={active.ctaLabel}
                       href={active.href}
-                      className="btn-primary shrink-0 justify-center font-medium"
-                    >
-                      {active.ctaLabel}
-                    </SmartLink>
+                      variant="primary"
+                      size="md"
+                      className="shrink-0"
+                    />
                   </div>
                 </div>
               </motion.div>

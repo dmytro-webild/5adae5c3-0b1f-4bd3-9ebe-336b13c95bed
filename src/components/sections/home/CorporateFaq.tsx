@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
-import SmartLink from "@/components/kit/SmartLink";
 
 type FaqItem = {
   title: string;
@@ -41,13 +41,16 @@ export default function CorporateFaq({ tag, title, items, help }: CorporateFaqPr
           {/* Sticky left header + support card */}
           <div className="flex flex-col gap-6 lg:sticky lg:top-24">
             <div>
-              <Reveal as="p" className="text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-accent">
+              <Reveal
+                as="p"
+                className="inline-flex rounded-full bg-[color-mix(in_srgb,var(--accent-violet)_12%,transparent)] px-3.5 py-1 text-[length:var(--text-small)] font-semibold uppercase tracking-[0.08em] text-[var(--accent-violet)]"
+              >
                 {tag}
               </Reveal>
               <Reveal
                 as="h2"
                 delay={0.05}
-                className="mt-3 text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground"
+                className="mt-4 text-balance font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground"
               >
                 {title}
               </Reveal>
@@ -55,7 +58,7 @@ export default function CorporateFaq({ tag, title, items, help }: CorporateFaqPr
 
             <Reveal
               delay={0.1}
-              className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-muted"
+              className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-muted shadow-[0_1rem_2.5rem_-1.75rem_color-mix(in_srgb,var(--deep)_20%,transparent)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-card">
                 <Media
@@ -67,7 +70,7 @@ export default function CorporateFaq({ tag, title, items, help }: CorporateFaqPr
                 />
               </div>
               <div className="p-6">
-                <span className="inline-flex rounded-md bg-accent/10 px-2.5 py-1 text-[0.75rem] font-semibold text-accent">
+                <span className="inline-flex rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-3 py-1 text-[0.75rem] font-semibold text-[var(--accent)]">
                   {help.label}
                 </span>
                 <h3 className="mt-3 font-[family-name:var(--font-heading)] text-[1.25rem] font-semibold leading-[1.3] tracking-[-0.02em] text-foreground">
@@ -76,12 +79,15 @@ export default function CorporateFaq({ tag, title, items, help }: CorporateFaqPr
                 <p className="mt-2 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
                   {help.description}
                 </p>
-                <SmartLink
-                  href={help.cta.href}
-                  className="btn-primary mt-5 justify-center font-medium"
-                >
-                  {help.cta.text}
-                </SmartLink>
+                <div className="mt-5">
+                  <ButtonExpand
+                    text={help.cta.text}
+                    href={help.cta.href}
+                    variant="primary"
+                    size="md"
+                    className="w-full sm:w-auto sm:min-w-[11rem]"
+                  />
+                </div>
               </div>
             </Reveal>
           </div>

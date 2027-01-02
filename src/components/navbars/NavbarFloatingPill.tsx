@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
 import SmartLink from "@/components/kit/SmartLink";
 
 type NavItem = { name: string; href: string };
@@ -101,12 +102,14 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
 
           <div className="flex shrink-0 items-center gap-2.5">
             {cta && (
-              <SmartLink
-                href={cta.href}
-                className="btn-primary btn-sm hidden lg:inline-flex"
-              >
-                {cta.text}
-              </SmartLink>
+              <div className="hidden lg:inline-flex">
+                <ButtonExpand
+                  text={cta.text}
+                  href={cta.href}
+                  variant={fullBleedDark ? "deep" : "primary"}
+                  size="sm"
+                />
+              </div>
             )}
             <button
               type="button"
@@ -176,9 +179,14 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
                   ))}
                 </div>
                 {cta && (
-                  <SmartLink href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start">
-                    {cta.text}
-                  </SmartLink>
+                  <ButtonExpand
+                    text={cta.text}
+                    href={cta.href}
+                    variant={fullBleedDark ? "deep" : "primary"}
+                    size="md"
+                    onClick={() => setOpen(false)}
+                    className="self-start"
+                  />
                 )}
               </div>
             </motion.div>

@@ -7,7 +7,7 @@ import SmartLink from "@/components/kit/SmartLink";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type ButtonExpandVariant = "primary" | "secondary" | "nav" | "deep";
+type ButtonExpandVariant = "primary" | "secondary" | "nav" | "deep" | "glass";
 type ButtonExpandSize = "sm" | "md" | "lg";
 
 interface ButtonExpandProps {
@@ -22,24 +22,27 @@ interface ButtonExpandProps {
 
 const SIZE_STYLES: Record<
   ButtonExpandSize,
-  { root: string; circle: string; icon: string; expandOffset: string }
+  { root: string; circle: string; icon: string; layerInset: string; expandOffset: string }
 > = {
   sm: {
-    root: "min-h-[2.25rem] gap-2.5 pl-4 pr-0.5 py-0.5 text-[0.875rem]",
+    root: "min-h-[2.375rem] gap-2.5 pl-4 pr-0.5 py-0.5 text-[0.875rem]",
     circle: "size-8",
     icon: "size-3.5",
+    layerInset: "inset-0.5",
     expandOffset: "translate-x-[calc(100%-2rem)]",
   },
   md: {
     root: "min-h-[3rem] gap-3 pl-5 pr-1 py-1 text-[length:var(--text-body)]",
     circle: "size-10",
     icon: "size-4",
+    layerInset: "inset-1",
     expandOffset: "translate-x-[calc(100%-2.5rem)]",
   },
   lg: {
     root: "min-h-[3.5rem] gap-3.5 pl-6 pr-1 py-1 text-[length:var(--text-body-lg)]",
     circle: "size-12",
     icon: "size-[1.125rem]",
+    layerInset: "inset-1",
     expandOffset: "translate-x-[calc(100%-3rem)]",
   },
 };
@@ -55,7 +58,7 @@ const VARIANT_STYLES: Record<
     arrow: "text-accent-foreground",
   },
   secondary: {
-    root: "bg-card text-foreground border border-border",
+    root: "bg-muted text-foreground border border-border",
     label: "text-foreground group-hover:text-primary-foreground",
     circle: "bg-primary",
     arrow: "text-primary-foreground",
@@ -70,6 +73,12 @@ const VARIANT_STYLES: Record<
     root: "bg-accent text-accent-foreground",
     label: "text-accent-foreground group-hover:text-deep",
     circle: "bg-deep-foreground",
+    arrow: "text-deep",
+  },
+  glass: {
+    root: "bg-white/14 text-white border border-white/25 backdrop-blur-sm",
+    label: "text-white group-hover:text-deep",
+    circle: "bg-white",
     arrow: "text-deep",
   },
 };
@@ -115,7 +124,10 @@ export default function ButtonExpand({
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-1 z-0 overflow-hidden rounded-full"
+        className={cn(
+          "pointer-events-none absolute z-0 overflow-hidden rounded-full",
+          s.layerInset,
+        )}
       >
         <span
           className={cn(
