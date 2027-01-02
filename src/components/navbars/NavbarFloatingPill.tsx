@@ -18,8 +18,7 @@ interface NavbarFloatingPillProps {
   fullBleedDark?: boolean;
 }
 
-const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
+const variantSpring = { type: "spring", bounce: 0, duration: 0.4 } as const;
 
 const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0, fullBleedDark = false }: NavbarFloatingPillProps) => {
   const [open, setOpen] = useState(false);
@@ -51,50 +50,60 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
   return (
     <motion.nav
       aria-label="Main"
-      initial={reduce || fullBleedDark ? false : { opacity: 0, y: -80 }}
+      initial={reduce || fullBleedDark ? false : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={fullBleedDark ? { duration: 0 } : { ...spring, delay: introDelay }}
-      className={fullBleedDark ? "relative z-[60] w-full" : "fixed inset-x-0 top-[0.75rem] z-[60]"}
+      transition={fullBleedDark ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: introDelay }}
+      className={fullBleedDark ? "relative z-[60] w-full" : "fixed inset-x-0 top-0 z-[60] w-full"}
     >
       <div
         className={
           fullBleedDark
             ? "relative w-full border-b border-deep-foreground/10 bg-deep text-deep-foreground"
-            : `relative mx-auto w-[var(--container)] rounded-[var(--radius-card)] transition-colors duration-700 ${solid ? "bg-[color-mix(in_srgb,var(--card)_92%,transparent)] text-card-foreground backdrop-blur-[12px]" : "bg-transparent text-foreground"}`
+            : `relative w-full border-b transition-colors duration-300 ${
+                solid
+                  ? "border-border bg-[color-mix(in_srgb,var(--background)_94%,transparent)] text-foreground backdrop-blur-md"
+                  : "border-border/70 bg-background/90 text-foreground backdrop-blur-sm"
+              }`
         }
       >
         <div
           className={
             fullBleedDark
-              ? "flex h-[3.5rem] w-full items-center justify-between gap-[var(--gap)] px-4 sm:px-5"
-              : "flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]"
+              ? "flex h-[3.75rem] w-full items-center justify-between gap-[var(--gap)] px-4 sm:px-5"
+              : "mx-auto flex h-[4rem] w-[var(--container)] items-center justify-between gap-[var(--gap)]"
           }
         >
-          <SmartLink href="/" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center">
+          <SmartLink href="/" aria-label={brand} className="flex min-h-[44px] min-w-0 shrink-0 items-center">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
             ) : (
-              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-none tracking-[var(--heading-tracking)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+              <p className="truncate font-[family-name:var(--font-heading)] text-[1.125rem] font-semibold leading-none tracking-[-0.03em] pb-[0.1em] -mb-[0.1em]">
+                {brand}
+              </p>
             )}
           </SmartLink>
 
-          <div className="hidden min-w-0 items-center gap-[clamp(1rem,2.6vw,2.5rem)] min-[94.5rem]:flex">
+          <div className="hidden min-w-0 items-center gap-[clamp(1.25rem,2.4vw,2.25rem)] lg:flex">
             {navItems.map((item, i) => (
               <SmartLink
                 key={`${i}-${item.name}`}
                 href={item.href}
-                className="whitespace-nowrap text-[length:var(--text-label)] leading-[1.5] opacity-75 transition-opacity duration-300 hover:opacity-100"
+                className={
+                  fullBleedDark
+                    ? "whitespace-nowrap text-[length:var(--text-small)] font-medium leading-none text-deep-foreground/75 transition-colors duration-200 hover:text-deep-foreground"
+                    : "whitespace-nowrap text-[length:var(--text-small)] font-medium leading-none text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                }
               >
                 {item.name}
               </SmartLink>
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-[0.5rem]">
+          <div className="flex shrink-0 items-center gap-2.5">
             {cta && (
               <SmartLink
                 href={cta.href}
-                className={fullBleedDark ? "btn-primary btn-sm hidden lg:inline-flex" : "btn-secondary btn-nav btn-sm hidden lg:inline-flex"}
+                className="btn-primary btn-sm hidden lg:inline-flex"
               >
                 {cta.text}
               </SmartLink>
@@ -106,8 +115,8 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
               aria-label={open ? closeText : menuText}
               className={
                 fullBleedDark
-                  ? "relative flex size-[44px] items-center justify-center rounded-[0.75rem] text-deep-foreground lg:size-[2.25rem] lg:bg-deep-foreground/10 lg:text-deep-foreground min-[94.5rem]:hidden"
-                  : "relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+                  ? "relative flex size-[40px] items-center justify-center rounded-lg border border-deep-foreground/15 text-deep-foreground lg:hidden"
+                  : "relative flex size-[40px] items-center justify-center rounded-lg border border-border bg-muted text-foreground lg:hidden"
               }
             >
               <div aria-hidden="true" className="relative h-[8px] w-[18px]">
@@ -143,23 +152,23 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
               transition={reduce ? { duration: 0 } : variantSpring}
               className={
                 fullBleedDark
-                  ? "overflow-hidden border-t border-deep-foreground/10 bg-deep text-deep-foreground lg:absolute lg:right-4 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:border lg:border-deep-foreground/15 lg:shadow-2xl min-[94.5rem]:hidden"
-                  : "overflow-hidden lg:absolute lg:right-0 lg:top-full lg:mt-[0.5rem] lg:w-[22rem] lg:rounded-[var(--radius-card)] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+                  ? "overflow-hidden border-t border-deep-foreground/10 bg-deep text-deep-foreground lg:hidden"
+                  : "overflow-hidden border-t border-border bg-background text-foreground lg:hidden"
               }
             >
-              <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-[1.5rem] overflow-y-auto px-[1rem] pb-[1.25rem] pt-[0.5rem] lg:px-[1.25rem] lg:pt-[1rem]">
-                <div className="flex flex-col">
+              <div className="mx-auto flex max-h-[calc(100svh-5rem)] w-[var(--container)] flex-col gap-5 overflow-y-auto py-5">
+                <div className="flex flex-col divide-y divide-border/60">
                   {navItems.map((item, i) => (
                     <motion.div
                       key={`${i}-${item.name}`}
-                      initial={reduce ? false : { opacity: 0, y: 24 }}
+                      initial={reduce ? false : { opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ ...spring, delay: 0.05 + i * 0.05 }}
+                      transition={{ duration: 0.25, delay: 0.03 + i * 0.03 }}
                     >
                       <SmartLink
                         href={item.href}
                         onClick={() => setOpen(false)}
-                        className="block py-[0.4rem] font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.25] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]"
+                        className="block py-3 text-[1rem] font-medium leading-snug"
                       >
                         {item.name}
                       </SmartLink>
@@ -167,7 +176,7 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
                   ))}
                 </div>
                 {cta && (
-                  <SmartLink href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start lg:hidden">
+                  <SmartLink href={cta.href} onClick={() => setOpen(false)} className="btn-primary self-start">
                     {cta.text}
                   </SmartLink>
                 )}
