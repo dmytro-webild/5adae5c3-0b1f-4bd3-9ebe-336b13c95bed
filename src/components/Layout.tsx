@@ -1,7 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
 import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
-import StrandField from "@/components/kit/StrandField";
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -14,15 +13,14 @@ export default function Layout() {
           ? "relative isolate flex min-h-svh flex-col bg-deep text-deep-foreground lg:h-svh lg:overflow-hidden"
           : "relative isolate flex min-h-svh flex-col bg-background text-foreground"
       }
-      data-button="expand"
+      data-button="pill"
       data-card="white"
       data-pattern="glow"
     >
-      {!isCodeSpace && <StrandField />}
       <header
         data-webild-section="Header"
         data-tone={isCodeSpace ? "deep" : undefined}
-        className={isCodeSpace ? "no-print shrink-0" : "no-print relative z-[60]"}
+        className={isCodeSpace ? "no-print shrink-0" : "no-print"}
       >
         <NavbarFloatingPill
           brand="GrowthMind"
@@ -57,15 +55,15 @@ export default function Layout() {
         />
       </header>
       <main
-        className={isCodeSpace ? "flex min-h-0 flex-1 flex-col" : "relative z-[1] flex-grow"}
-        data-button="expand"
+        className={isCodeSpace ? "flex min-h-0 flex-1 flex-col" : "flex-grow"}
+        data-button="pill"
         data-card="white"
         data-pattern="glow"
       >
         <Outlet />
       </main>
       {!isCodeSpace && (
-      <footer data-webild-section="Footer" data-section="footer" className="no-print relative z-[1]">
+      <footer data-webild-section="Footer" data-section="footer" className="no-print">
         <FooterTrayWordmark
           brand="GrowthMind"
           wordmark="GrowthMind."

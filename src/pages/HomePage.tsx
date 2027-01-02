@@ -2,7 +2,6 @@ import CorporateHero from "@/components/sections/home/CorporateHero";
 import CorporateEnvironments from "@/components/sections/home/CorporateEnvironments";
 import CorporateCapabilities from "@/components/sections/home/CorporateCapabilities";
 import CorporateWorkflow from "@/components/sections/home/CorporateWorkflow";
-import MosaicStatCarousel from "@/components/showcase/MosaicStatCarousel";
 import CorporateTestimonials from "@/components/sections/home/CorporateTestimonials";
 import CorporatePricing from "@/components/sections/home/CorporatePricing";
 import CorporateFaq from "@/components/sections/home/CorporateFaq";
@@ -166,51 +165,6 @@ export default function HomePage() {
               icon: "briefcase",
               title: "Prepare for technical hiring",
               description: "Tailor your resume to job descriptions, practice spoken communication, and monitor active hiring opportunities.",
-            },
-          ]}
-        />
-      </div>
-
-      <div id="about-stats" data-webild-section="MosaicStatCarousel" data-section="about-stats">
-        <MosaicStatCarousel
-          tag="GrowthMind"
-          title="Elevate Your Career"
-          items={[
-            {
-              value: "25,000+",
-              unit: "Active Learners",
-              imageSrc: "https://img.b2bpic.net/free-photo/software-programming-web-development-concept_53876-176752.jpg?_wi=2",
-              imageAlt: "Computer screen showing structured software development code",
-            },
-            {
-              value: "15,000+",
-              unit: "Courses Completed",
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-smiling-male-engineer-sitting-his-working-place-job-business-contractor-agenda-corporate-builder-property-plan-documents_140725-155606.jpg?_wi=1",
-              imageAlt: "Engineering graduate smiling at a desk",
-            },
-            {
-              value: "50,000+",
-              unit: "Practice Questions",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-looking-computer-monitor-with-charts-analyzing-statistics-information-data-create-project-report-doing-financial-research-pc-screen-with-network-presentation_482257-46960.jpg?_wi=2",
-              imageAlt: "Professional reviewing analytics charts on a desktop monitor",
-            },
-            {
-              value: "100%",
-              unit: "Interview Success",
-              imageSrc: "https://img.b2bpic.net/free-photo/thoughtful-young-handsome-programmer-analyzing-software-codes-computer-screens-while-working-from-home_662251-1019.jpg?_wi=1",
-              imageAlt: "Software developer reviewing code across dual monitors",
-            },
-            {
-              value: "Top 1%",
-              unit: "Exam Score",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-using-laptop-computer-smart-phone-beautiful-student-girl-working-laptop-outdoor_1328-650.jpg?_wi=1",
-              imageAlt: "Student studying with a laptop and phone",
-            },
-            {
-              value: "Tech Lead",
-              unit: "Role Placement",
-              imageSrc: "https://img.b2bpic.net/free-photo/good-presentation-product-is-key_329181-11499.jpg?_wi=1",
-              imageAlt: "Product manager presenting work clearly in an office",
             },
           ]}
         />

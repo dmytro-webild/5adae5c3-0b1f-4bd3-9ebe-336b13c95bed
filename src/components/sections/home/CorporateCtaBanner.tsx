@@ -1,6 +1,6 @@
 import Media from "@/components/kit/Media";
 import Reveal from "@/components/kit/Reveal";
-import ButtonExpand from "@/components/buttons/ButtonExpand";
+import SmartLink from "@/components/kit/SmartLink";
 
 type CtaLink = {
   text: string;
@@ -29,7 +29,7 @@ export default function CorporateCtaBanner({
   return (
     <section
       aria-label={title}
-      className="relative bg-transparent py-[calc(var(--section-space)*0.65)]"
+      className="relative bg-background py-[calc(var(--section-space)*0.65)]"
     >
       <div className="relative mx-auto w-[var(--container)] overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground shadow-[0_1.75rem_4rem_-2rem_color-mix(in_srgb,var(--deep)_50%,transparent)]">
         <div
@@ -58,20 +58,20 @@ export default function CorporateCtaBanner({
             </Reveal>
 
             <Reveal delay={0.15} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonExpand
-                href={primaryCta.href}
-                text={primaryCta.text}
-                variant="deep"
-                size="lg"
-                className="w-full sm:w-auto"
-              />
-              <ButtonExpand
+              <div data-tone="deep" className="flex sm:inline-flex">
+                <SmartLink
+                  href={primaryCta.href}
+                  className="btn-primary btn-lg w-full justify-center font-medium sm:w-auto"
+                >
+                  {primaryCta.text}
+                </SmartLink>
+              </div>
+              <SmartLink
                 href={secondaryCta.href}
-                text={secondaryCta.text}
-                variant="secondary"
-                size="lg"
-                className="w-full sm:w-auto"
-              />
+                className="btn-secondary btn-lg justify-center font-medium"
+              >
+                {secondaryCta.text}
+              </SmartLink>
             </Reveal>
           </div>
 

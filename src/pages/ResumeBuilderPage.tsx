@@ -2,8 +2,6 @@ import { FileText } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import MakroTitle from "@/components/kit/MakroTitle";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import BeamsBackground from "@/components/backgrounds/BeamsBackground";
-import WarpGradientBackground from "@/components/showcase/WarpGradientBackground";
 import ResumeBuilderStudio from "@/components/resume/ResumeBuilderStudio";
 import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
@@ -20,27 +18,14 @@ export default function ResumeBuilderPage() {
       <ScrollToneBackdrop />
 
       <div id="resume-hero" data-section="resume-hero">
-        <WarpGradientBackground
-          palette="glacier"
-          variant="swell"
-          colors={[
-            "oklch(0.75 0.095 250)",
-            "oklch(0.84 0.065 220)",
-            "oklch(0.80 0.08 238)",
-            "oklch(0.95 0.02 238)",
-          ]}
-          speed={0.8}
-          pointerStrength={1.2}
-          className="overflow-hidden print:overflow-visible print:bg-white"
-        >
-          <BeamsBackground className="no-print absolute inset-0 -z-[5] text-accent" />
+        <div className="relative overflow-hidden border-b border-border bg-background print:overflow-visible print:border-0 print:bg-white">
           <div
             aria-hidden="true"
-            className="no-print pointer-events-none absolute inset-0 -z-[2] bg-[radial-gradient(ellipse_75%_52%_at_50%_18%,color-mix(in_srgb,var(--background)_58%,transparent),transparent)]"
+            className="no-print pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--border)_55%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--border)_55%,transparent)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,black_30%,transparent_100%)]"
           />
           <div
             aria-hidden="true"
-            className="no-print pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[22%] bg-linear-to-b from-transparent to-background"
+            className="no-print pointer-events-none absolute -top-24 right-[-10%] size-[34rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_9%,transparent),transparent)]"
           />
 
           <section
@@ -97,7 +82,7 @@ export default function ResumeBuilderPage() {
               <ResumeBuilderStudio />
             </div>
           </section>
-        </WarpGradientBackground>
+        </div>
       </div>
 
       <div id="resume-highlights" data-section="resume-highlights" className="no-print">

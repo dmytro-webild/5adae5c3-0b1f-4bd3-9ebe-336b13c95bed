@@ -26,7 +26,7 @@ export default function CorporateWorkflow({ tag, title, steps }: CorporateWorkfl
   return (
     <section
       aria-label={title}
-      className="relative bg-transparent py-[var(--section-space)] text-foreground"
+      className="relative bg-background py-[var(--section-space)] text-foreground"
     >
       <div className="mx-auto w-[var(--container)]">
         <div className="max-w-[40rem]">
